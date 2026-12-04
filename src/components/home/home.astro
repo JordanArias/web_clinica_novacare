@@ -1,0 +1,1294 @@
+---
+/**
+ * Módulo de Inicio (Home) – NOVACARE Clínica Integral.
+ * Reúne el contenido institucional principal con una dirección visual inspirada
+ * en arquitectura hospitalaria moderna, fotografía protagonista y secciones alternadas.
+ */
+import "./home.css";
+---
+
+<!-- 1. HERO PRINCIPAL CON FOTOGRAFÍA DE FONDO E INDICADORES -->
+<section class="home-hero">
+  <img
+    src="/images/hero-home-doctora.png"
+    alt="Especialistas médicos de NOVACARE Clínica Integral en entorno hospitalario moderno"
+    width="1100"
+    height="816"
+    fetchpriority="high"
+    class="home-hero__bg"
+  />
+  <div class="home-hero__ambient" aria-hidden="true"></div>
+
+  <div class="container home-hero__grid">
+    <div class="home-hero__content">
+      <div class="home-hero__eyebrow">
+        <span class="home-hero__eyebrow-dot" aria-hidden="true"></span>
+        <span>Cuidamos de ti, construimos bienestar</span>
+      </div>
+
+      <h1 class="home-hero__title">
+        Tu salud merece una{" "}
+        <span class="home-hero__highlight">atención excepcional</span>
+      </h1>
+
+      <p class="home-hero__lead">
+        En NOVACARE combinamos experiencia médica, tecnología avanzada y
+        atención humana para cuidar de ti y de quienes más quieres en cada etapa
+        de tu vida.
+      </p>
+
+      <div class="home-hero__actions">
+        <a
+          href="/pacientes-y-citas/#reservar-cita"
+          class="home-btn home-btn--primary"
+        >
+          <span>Reservar una cita</span>
+          <span class="material-symbols-outlined" aria-hidden="true">
+            arrow_forward
+          </span>
+        </a>
+        <a href="/servicios/" class="home-btn home-btn--outline-light">
+          <span>Conocer nuestros servicios</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="home-hero__aside">
+      <div class="home-hero__floating-badge">
+        <span class="home-hero__floating-icon">
+          <span class="material-symbols-outlined" aria-hidden="true">
+            verified_user
+          </span>
+        </span>
+        <div>
+          <strong>Clínica Integral Certificada</strong>
+          <span>Urgencias y laboratorio 24/7 en Tarija</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra de indicadores de confianza -->
+  <div class="home-hero__stats-bar">
+    <div class="container home-hero__stats-grid">
+      <div class="home-stat">
+        <span class="home-stat__icon">
+          <span class="material-symbols-outlined" aria-hidden="true">
+            verified
+          </span>
+        </span>
+        <div>
+          <p class="home-stat__value">15+</p>
+          <p class="home-stat__label">Años de experiencia</p>
+        </div>
+      </div>
+
+      <div class="home-stat">
+        <span class="home-stat__icon">
+          <span class="material-symbols-outlined" aria-hidden="true">
+            stethoscope
+          </span>
+        </span>
+        <div>
+          <p class="home-stat__value">30+</p>
+          <p class="home-stat__label">Médicos especialistas</p>
+        </div>
+      </div>
+
+      <div class="home-stat">
+        <span class="home-stat__icon">
+          <span class="material-symbols-outlined" aria-hidden="true">
+            favorite
+          </span>
+        </span>
+        <div>
+          <p class="home-stat__value">20.000+</p>
+          <p class="home-stat__label">Pacientes atendidos</p>
+        </div>
+      </div>
+
+      <div class="home-stat">
+        <span class="home-stat__icon">
+          <span class="material-symbols-outlined" aria-hidden="true">
+            emergency
+          </span>
+        </span>
+        <div>
+          <p class="home-stat__value">24/7</p>
+          <p class="home-stat__label">Atención de urgencias</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. ESPECIALIDADES DESTACADAS (COMPOSICIÓN ASIMÉTRICA) -->
+<section class="home-departments" data-reveal>
+  <div class="container home-departments__layout">
+    <div class="home-departments__intro">
+      <span class="home-kicker">Especialidades médicas</span>
+      <h2 class="home-title">Atención especializada en cada área</h2>
+      <p class="home-text">
+        Contamos con consultorios equipados y especialistas certificados para
+        acompañarte desde la medicina preventiva hasta tratamientos de alta
+        complejidad.
+      </p>
+      <a href="/especialidades-medicas/" class="home-btn home-btn--navy">
+        <span>Ver todas las especialidades</span>
+        <span class="home-btn__circle-icon" aria-hidden="true">
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="home-departments__grid">
+      <a
+        href="/pacientes-y-citas/?especialidad=Cardiolog%C3%ADa#reservar-cita"
+        class="home-dept-card"
+      >
+        <span class="home-dept-card__icon home-dept-card__icon--rose">
+          <span class="material-symbols-outlined" aria-hidden="true">
+            cardiology
+          </span>
+        </span>
+        <h3 class="home-dept-card__title">Cardiología</h3>
+        <p class="home-dept-card__desc">
+          Diagnóstico y cuidado integral del corazón y sistema circulatorio.
+        </p>
+      </a>
+
+      <a
+        href="/pacientes-y-citas/?especialidad=Pediatr%C3%ADa#reservar-cita"
+        class="home-dept-card"
+      >
+        <span class="home-dept-card__icon home-dept-card__icon--teal">
+          <span class="material-symbols-outlined" aria-hidden="true">
+            child_care
+          </span>
+        </span>
+        <h3 class="home-dept-card__title">Pediatría</h3>
+        <p class="home-dept-card__desc">
+          Seguimiento cercano del crecimiento y salud infantil en cada etapa.
+        </p>
+      </a>
+
+      <a
+        href="/pacientes-y-citas/?especialidad=Neurolog%C3%ADa#reservar-cita"
+        class="home-dept-card"
+      >
+        <span class="home-dept-card__icon home-dept-card__icon--blue">
+          <span class="material-symbols-outlined" aria-hidden="true">
+            neurology
+          </span>
+        </span>
+        <h3 class="home-dept-card__title">Neurología</h3>
+        <p class="home-dept-card__desc">
+          Evaluación y tratamiento de trastornos del sistema nervioso.
+        </p>
+      </a>
+
+      <a
+        href="/pacientes-y-citas/?especialidad=Ginecolog%C3%ADa#reservar-cita"
+        class="home-dept-card"
+      >
+        <span class="home-dept-card__icon home-dept-card__icon--violet">
+          <span class="material-symbols-outlined" aria-hidden="true">
+            pregnant_woman
+          </span>
+        </span>
+        <h3 class="home-dept-card__title">Ginecología</h3>
+        <p class="home-dept-card__desc">
+          Salud preventiva, control prenatal y atención integral para la mujer.
+        </p>
+      </a>
+
+      <a
+        href="/pacientes-y-citas/?especialidad=Traumatolog%C3%ADa#reservar-cita"
+        class="home-dept-card"
+      >
+        <span class="home-dept-card__icon home-dept-card__icon--cyan">
+          <span class="material-symbols-outlined" aria-hidden="true">
+            orthopedics
+          </span>
+        </span>
+        <h3 class="home-dept-card__title">Traumatología</h3>
+        <p class="home-dept-card__desc">
+          Atención de lesiones óseas, articulares y medicina deportiva.
+        </p>
+      </a>
+
+      <a
+        href="/pacientes-y-citas/?especialidad=Dermatolog%C3%ADa#reservar-cita"
+        class="home-dept-card"
+      >
+        <span class="home-dept-card__icon home-dept-card__icon--amber">
+          <span class="material-symbols-outlined" aria-hidden="true">
+            dermatology
+          </span>
+        </span>
+        <h3 class="home-dept-card__title">Dermatología</h3>
+        <p class="home-dept-card__desc">
+          Diagnóstico clínico y cuidado especializado de la piel.
+        </p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 3. ATENCIÓN CENTRADA EN EL PACIENTE (SPLIT FOTO + AZUL MARINO + FRANJA CELESTE) -->
+<section class="home-priority" data-reveal>
+  <div class="home-priority__split">
+    <div class="home-priority__media">
+      <img
+        src="/images/consulta-paciente-cuidado.webp"
+        alt="Médica de NOVACARE escuchando con calidez a una paciente durante su consulta"
+        width="1100"
+        height="717"
+        loading="lazy"
+      />
+    </div>
+
+    <div class="home-priority__panel">
+      <div class="home-priority__panel-inner">
+        <span class="home-kicker home-kicker--light">
+          Atención centrada en el paciente
+        </span>
+        <h2 class="home-title home-title--light">
+          Tu bienestar es nuestra prioridad
+        </h2>
+        <p class="home-priority__text">
+          En NOVACARE creemos que la excelencia clínica comienza escuchando a
+          cada persona. Trabajamos con protocolos médicos actualizados,
+          seguimiento cercano y un trato humano que brinda tranquilidad en cada
+          etapa de tu atención.
+        </p>
+
+        <ul class="home-priority__checklist">
+          <li>
+            <span class="material-symbols-outlined" aria-hidden="true">
+              check_circle
+            </span>
+            <span>Consultas sin apuros y diagnóstico claro</span>
+          </li>
+          <li>
+            <span class="material-symbols-outlined" aria-hidden="true">
+              check_circle
+            </span>
+            <span>Tecnología diagnóstica de última generación</span>
+          </li>
+          <li>
+            <span class="material-symbols-outlined" aria-hidden="true">
+              check_circle
+            </span>
+            <span>Historia clínica digital integrada</span>
+          </li>
+          <li>
+            <span class="material-symbols-outlined" aria-hidden="true">
+              check_circle
+            </span>
+            <span>Acompañamiento familiar cercano</span>
+          </li>
+        </ul>
+
+        <a href="/nosotros/" class="home-btn home-btn--sky">
+          <span>Conoce nuestra clínica</span>
+          <span class="material-symbols-outlined" aria-hidden="true">
+            arrow_forward
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Franja celeste de diferenciales -->
+  <div class="home-priority__strip">
+    <div class="container home-priority__strip-grid">
+      <div class="home-strip-item">
+        <span class="home-strip-item__icon">
+          <span class="material-symbols-outlined" aria-hidden="true">
+            biotech
+          </span>
+        </span>
+        <span>Tecnología Avanzada</span>
+      </div>
+      <div class="home-strip-item">
+        <span class="home-strip-item__icon">
+          <span class="material-symbols-outlined" aria-hidden="true">
+            medical_services
+          </span>
+        </span>
+        <span>Médicos Certificados</span>
+      </div>
+      <div class="home-strip-item">
+        <span class="home-strip-item__icon">
+          <span class="material-symbols-outlined" aria-hidden="true">
+            favorite
+          </span>
+        </span>
+        <span>Trato Personalizado</span>
+      </div>
+      <div class="home-strip-item">
+        <span class="home-strip-item__icon">
+          <span class="material-symbols-outlined" aria-hidden="true">
+            local_hospital
+          </span>
+        </span>
+        <span>Entorno Confortable</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SERVICIOS CLÍNICOS DESTACADOS + BANNER DE RESPALDO -->
+<section class="home-services" data-reveal>
+  <div class="container">
+    <div class="home-services__banner">
+      <div class="home-services__banner-copy">
+        <span class="home-kicker home-kicker--light">
+          Servicios clínicos integrales
+        </span>
+        <h2 class="home-title home-title--light">
+          Respaldo diagnóstico y hospitalario completo
+        </h2>
+        <p class="home-services__banner-text">
+          Ofrecemos servicios de laboratorio, imagenología, cirugía, urgencias y
+          hospitalización bajo un mismo techo para darte respuestas precisas en
+          el momento oportuno.
+        </p>
+        <div class="home-services__banner-actions">
+          <a href="/servicios/" class="home-btn home-btn--primary">
+            <span>Explorar todos los servicios</span>
+            <span class="material-symbols-outlined" aria-hidden="true">
+              arrow_forward
+            </span>
+          </a>
+          <button
+            type="button"
+            class="home-btn home-btn--outline-light"
+            data-home-whatsapp="serviciosClinicos"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">
+              chat
+            </span>
+            <span>Consultar por WhatsApp</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="home-services__banner-photo">
+        <img
+          src="/images/servicios-atencion-integral.webp"
+          alt="Atención hospitalaria personalizada en NOVACARE Clínica Integral"
+          width="1100"
+          height="733"
+          loading="lazy"
+        />
+      </div>
+    </div>
+
+    <div class="home-services__cards">
+      <a href="/servicios/#catalogo-servicios" class="home-service-card">
+        <span class="home-service-card__icon">
+          <span class="material-symbols-outlined" aria-hidden="true">
+            biotech
+          </span>
+        </span>
+        <h3 class="home-service-card__title">Laboratorio clínico</h3>
+        <p class="home-service-card__desc">
+          Análisis bioquímicos, hematológicos y pruebas rápidas con alta
+          precisión.
+        </p>
+        <span class="home-service-card__link">
+          Conocer más{" "}
+          <span class="material-symbols-outlined" aria-hidden="true">
+            chevron_right
+          </span>
+        </span>
+      </a>
+
+      <a href="/servicios/#catalogo-servicios" class="home-service-card">
+        <span class="home-service-card__icon">
+          <span class="material-symbols-outlined" aria-hidden="true">
+            radiology
+          </span>
+        </span>
+        <h3 class="home-service-card__title">Diagnóstico por imágenes</h3>
+        <p class="home-service-card__desc">
+          Radiografía digital, ecografía, tomografía y resonancia magnética.
+        </p>
+        <span class="home-service-card__link">
+          Conocer más{" "}
+          <span class="material-symbols-outlined" aria-hidden="true">
+            chevron_right
+          </span>
+        </span>
+      </a>
+
+      <a href="/servicios/#catalogo-servicios" class="home-service-card">
+        <span class="home-service-card__icon">
+          <span class="material-symbols-outlined" aria-hidden="true">
+            surgical
+          </span>
+        </span>
+        <h3 class="home-service-card__title">Cirugía</h3>
+        <p class="home-service-card__desc">
+          Quirófanos equipados para procedimientos programados y mínimamente
+          invasivos.
+        </p>
+        <span class="home-service-card__link">
+          Conocer más{" "}
+          <span class="material-symbols-outlined" aria-hidden="true">
+            chevron_right
+          </span>
+        </span>
+      </a>
+
+      <a href="/servicios/#catalogo-servicios" class="home-service-card">
+        <span class="home-service-card__icon">
+          <span class="material-symbols-outlined" aria-hidden="true">
+            emergency
+          </span>
+        </span>
+        <h3 class="home-service-card__title">Urgencias</h3>
+        <p class="home-service-card__desc">
+          Atención médica inmediata las 24 horas con triaje rápido y equipo de
+          guardia.
+        </p>
+        <span class="home-service-card__link">
+          Conocer más{" "}
+          <span class="material-symbols-outlined" aria-hidden="true">
+            chevron_right
+          </span>
+        </span>
+      </a>
+
+      <a href="/servicios/#catalogo-servicios" class="home-service-card">
+        <span class="home-service-card__icon">
+          <span class="material-symbols-outlined" aria-hidden="true">
+            bed
+          </span>
+        </span>
+        <h3 class="home-service-card__title">Hospitalización</h3>
+        <p class="home-service-card__desc">
+          Habitaciones confortables, monitoreo continuo y cuidado de enfermería
+          dedicado.
+        </p>
+        <span class="home-service-card__link">
+          Conocer más{" "}
+          <span class="material-symbols-outlined" aria-hidden="true">
+            chevron_right
+          </span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 5. TECNOLOGÍA AVANZADA Y POR QUÉ ELEGIR NOVACARE -->
+<section class="home-tech" data-reveal>
+  <div class="container">
+    <div class="home-tech__showcase">
+      <div class="home-tech__photo-wrap">
+        <img
+          src="/images/quirofano-tecnologia.webp"
+          alt="Quirófano moderno de NOVACARE con equipamiento quirúrgico avanzado"
+          width="1100"
+          height="1167"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="home-tech__card">
+        <span class="home-kicker">Innovación médica</span>
+        <h2 class="home-title">Tecnología avanzada para mejores resultados</h2>
+        <p class="home-text">
+          Incorporamos equipamiento clínico de última generación y protocolos
+          estandarizados para brindar diagnósticos precisos y recuperaciones más
+          seguras.
+        </p>
+        <ul class="home-tech__list">
+          <li>
+            <span
+              class="material-symbols-outlined icon-filled"
+              aria-hidden="true"
+            >
+              check_circle
+            </span>
+            <span>Quirófanos modernos con monitoreo multiparamétrico</span>
+          </li>
+          <li>
+            <span
+              class="material-symbols-outlined icon-filled"
+              aria-hidden="true"
+            >
+              check_circle
+            </span>
+            <span>Equipos digitales de diagnóstico por imágenes</span>
+          </li>
+          <li>
+            <span
+              class="material-symbols-outlined icon-filled"
+              aria-hidden="true"
+            >
+              check_circle
+            </span>
+            <span>Historia clínica digital y entrega ágil de resultados</span>
+          </li>
+          <li>
+            <span
+              class="material-symbols-outlined icon-filled"
+              aria-hidden="true"
+            >
+              check_circle
+            </span>
+            <span>Procedimientos seguros y mínimamente invasivos</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="home-why">
+      <div class="home-why__content">
+        <span class="home-kicker">Nuestras ventajas</span>
+        <h2 class="home-title">¿Por qué elegir NOVACARE Clínica Integral?</h2>
+        <p class="home-text">
+          Nos comprometemos a ofrecer una experiencia hospitalaria confiable,
+          ética y cálida para cada paciente y su familia.
+        </p>
+
+        <div class="home-why__badges">
+          <div class="home-why__badge">
+            <span class="home-why__badge-circle home-why__badge-circle--blue">
+              <span class="material-symbols-outlined" aria-hidden="true">
+                groups
+              </span>
+            </span>
+            <strong>Equipo Médico Experto</strong>
+          </div>
+
+          <div class="home-why__badge">
+            <span class="home-why__badge-circle home-why__badge-circle--teal">
+              <span class="material-symbols-outlined" aria-hidden="true">
+                domain
+              </span>
+            </span>
+            <strong>Instalaciones Modernas</strong>
+          </div>
+
+          <div class="home-why__badge">
+            <span class="home-why__badge-circle home-why__badge-circle--indigo">
+              <span class="material-symbols-outlined" aria-hidden="true">
+                volunteer_activism
+              </span>
+            </span>
+            <strong>Atención Humana</strong>
+          </div>
+
+          <div class="home-why__badge">
+            <span class="home-why__badge-circle home-why__badge-circle--navy">
+              <span class="material-symbols-outlined" aria-hidden="true">
+                support_agent
+              </span>
+            </span>
+            <strong>Guardia 24/7</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-why__visual">
+        <img
+          src="/images/estetoscopio-ventajas.webp"
+          alt="Estetoscopio clínico sobre escritorio médico en NOVACARE"
+          width="960"
+          height="640"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. MÉDICOS DESTACADOS -->
+<section class="home-doctors" data-reveal>
+  <div class="container">
+    <div class="home-section-header">
+      <div>
+        <span class="home-kicker">Equipo médico</span>
+        <h2 class="home-title">Especialistas comprometidos con tu salud</h2>
+      </div>
+      <a href="/equipo-medico/" class="home-btn home-btn--navy">
+        <span>Ver todo el equipo</span>
+        <span class="home-btn__circle-icon" aria-hidden="true">
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="home-doctors__grid">
+      <article class="home-doctor-card">
+        <div class="home-doctor-card__photo-wrap">
+          <img
+            src="/images/medico-valeria-mendoza.webp"
+            alt="Dra. Valeria Mendoza, Cardióloga"
+            width="640"
+            height="960"
+            loading="lazy"
+          />
+        </div>
+        <div class="home-doctor-card__body">
+          <h3 class="home-doctor-card__name">Dra. Valeria Mendoza</h3>
+          <p class="home-doctor-card__specialty">Cardiología</p>
+          <a
+            href="/pacientes-y-citas/?especialidad=Cardiolog%C3%ADa&medico=Dra.%20Valeria%20Mendoza#reservar-cita"
+            class="home-doctor-card__cta"
+          >
+            <span>Reservar cita</span>
+            <span class="material-symbols-outlined" aria-hidden="true">
+              arrow_forward
+            </span>
+          </a>
+        </div>
+      </article>
+
+      <article class="home-doctor-card">
+        <div class="home-doctor-card__photo-wrap">
+          <img
+            src="/images/medico-alejandro-rojas.webp"
+            alt="Dr. Alejandro Rojas, Traumatólogo"
+            width="640"
+            height="427"
+            loading="lazy"
+          />
+        </div>
+        <div class="home-doctor-card__body">
+          <h3 class="home-doctor-card__name">Dr. Alejandro Rojas</h3>
+          <p class="home-doctor-card__specialty">Traumatología</p>
+          <a
+            href="/pacientes-y-citas/?especialidad=Traumatolog%C3%ADa&medico=Dr.%20Alejandro%20Rojas#reservar-cita"
+            class="home-doctor-card__cta"
+          >
+            <span>Reservar cita</span>
+            <span class="material-symbols-outlined" aria-hidden="true">
+              arrow_forward
+            </span>
+          </a>
+        </div>
+      </article>
+
+      <article class="home-doctor-card">
+        <div class="home-doctor-card__photo-wrap">
+          <img
+            src="/images/medico-camila-fernandez.webp"
+            alt="Dra. Camila Fernández, Pediatra"
+            width="640"
+            height="960"
+            loading="lazy"
+          />
+        </div>
+        <div class="home-doctor-card__body">
+          <h3 class="home-doctor-card__name">Dra. Camila Fernández</h3>
+          <p class="home-doctor-card__specialty">Pediatría</p>
+          <a
+            href="/pacientes-y-citas/?especialidad=Pediatr%C3%ADa&medico=Dra.%20Camila%20Fern%C3%A1ndez#reservar-cita"
+            class="home-doctor-card__cta"
+          >
+            <span>Reservar cita</span>
+            <span class="material-symbols-outlined" aria-hidden="true">
+              arrow_forward
+            </span>
+          </a>
+        </div>
+      </article>
+
+      <article class="home-doctor-card">
+        <div class="home-doctor-card__photo-wrap">
+          <img
+            src="/images/medico-sebastian-vargas.webp"
+            alt="Dr. Sebastián Vargas, Neurólogo"
+            width="640"
+            height="800"
+            loading="lazy"
+          />
+        </div>
+        <div class="home-doctor-card__body">
+          <h3 class="home-doctor-card__name">Dr. Sebastián Vargas</h3>
+          <p class="home-doctor-card__specialty">Neurología</p>
+          <a
+            href="/pacientes-y-citas/?especialidad=Neurolog%C3%ADa&medico=Dr.%20Sebasti%C3%A1n%20Vargas#reservar-cita"
+            class="home-doctor-card__cta"
+          >
+            <span>Reservar cita</span>
+            <span class="material-symbols-outlined" aria-hidden="true">
+              arrow_forward
+            </span>
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 7. TESTIMONIOS DE PACIENTES (CARRUSEL INTERACTIVO) -->
+<section class="home-testimonials" data-reveal>
+  <div class="container home-testimonials__layout">
+    <div class="home-testimonials__intro">
+      <span class="home-kicker">Experiencias reales</span>
+      <h2 class="home-title">Lo que dicen nuestros pacientes</h2>
+      <p class="home-text">
+        Historias reales de familias de Tarija que confiaron su cuidado
+        preventivo, diagnóstico y recuperación a NOVACARE.
+      </p>
+
+      <div class="home-testimonials__controls">
+        <button
+          type="button"
+          class="home-circle-btn"
+          data-testimonial-prev
+          aria-label="Testimonio anterior"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">
+            chevron_left
+          </span>
+        </button>
+        <button
+          type="button"
+          class="home-circle-btn"
+          data-testimonial-next
+          aria-label="Siguiente testimonio"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">
+            chevron_right
+          </span>
+        </button>
+        <div
+          class="home-testimonials__dots"
+          role="tablist"
+          aria-label="Seleccionar testimonio"
+        >
+          <button
+            type="button"
+            class="home-dot is-active"
+            data-testimonial-dot="0"
+            aria-label="Testimonio 1 de 3"
+            aria-selected="true"
+          ></button>
+          <button
+            type="button"
+            class="home-dot"
+            data-testimonial-dot="1"
+            aria-label="Testimonio 2 de 3"
+            aria-selected="false"
+          ></button>
+          <button
+            type="button"
+            class="home-dot"
+            data-testimonial-dot="2"
+            aria-label="Testimonio 3 de 3"
+            aria-selected="false"
+          ></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-testimonials__stage" aria-live="polite">
+      <article
+        class="home-testimonial-card is-active"
+        data-testimonial-slide="0"
+      >
+        <img
+          src="/images/paciente-lucia.webp"
+          alt="Lucía Paredes, paciente de Cardiología"
+          width="300"
+          height="300"
+          loading="lazy"
+          class="home-testimonial-card__avatar"
+        />
+        <div class="home-testimonial-card__body">
+          <div
+            class="home-testimonial-card__stars"
+            aria-label="5 de 5 estrellas"
+          >
+            <span
+              class="material-symbols-outlined icon-filled"
+              aria-hidden="true"
+            >
+              star
+            </span>
+            <span
+              class="material-symbols-outlined icon-filled"
+              aria-hidden="true"
+            >
+              star
+            </span>
+            <span
+              class="material-symbols-outlined icon-filled"
+              aria-hidden="true"
+            >
+              star
+            </span>
+            <span
+              class="material-symbols-outlined icon-filled"
+              aria-hidden="true"
+            >
+              star
+            </span>
+            <span
+              class="material-symbols-outlined icon-filled"
+              aria-hidden="true"
+            >
+              star
+            </span>
+          </div>
+          <blockquote class="home-testimonial-card__quote">
+            “La atención en Cardiología fue impecable desde el primer momento.
+            Me explicaron cada estudio con paciencia y calidez.”
+          </blockquote>
+          <p class="home-testimonial-card__author">Lucía Paredes</p>
+          <p class="home-testimonial-card__role">Paciente de Cardiología</p>
+        </div>
+      </article>
+
+      <article class="home-testimonial-card" data-testimonial-slide="1" hidden>
+        <img
+          src="/images/paciente-carlos.webp"
+          alt="Carlos Aramayo, padre de familia"
+          width="300"
+          height="300"
+          loading="lazy"
+          class="home-testimonial-card__avatar"
+        />
+        <div class="home-testimonial-card__body">
+          <div
+            class="home-testimonial-card__stars"
+            aria-label="5 de 5 estrellas"
+          >
+            <span
+              class="material-symbols-outlined icon-filled"
+              aria-hidden="true"
+            >
+              star
+            </span>
+            <span
+              class="material-symbols-outlined icon-filled"
+              aria-hidden="true"
+            >
+              star
+            </span>
+            <span
+              class="material-symbols-outlined icon-filled"
+              aria-hidden="true"
+            >
+              star
+            </span>
+            <span
+              class="material-symbols-outlined icon-filled"
+              aria-hidden="true"
+            >
+              star
+            </span>
+            <span
+              class="material-symbols-outlined icon-filled"
+              aria-hidden="true"
+            >
+              star
+            </span>
+          </div>
+          <blockquote class="home-testimonial-card__quote">
+            “Llevamos a nuestro hijo a Pediatría y luego a laboratorio. Todo es
+            ordenado, limpio y los resultados estuvieron el mismo día.”
+          </blockquote>
+          <p class="home-testimonial-card__author">Carlos Aramayo</p>
+          <p class="home-testimonial-card__role">Padre de familia</p>
+        </div>
+      </article>
+
+      <article class="home-testimonial-card" data-testimonial-slide="2" hidden>
+        <img
+          src="/images/paciente-mariana.webp"
+          alt="Mariana Zenteno, paciente de Urgencias"
+          width="300"
+          height="300"
+          loading="lazy"
+          class="home-testimonial-card__avatar"
+        />
+        <div class="home-testimonial-card__body">
+          <div
+            class="home-testimonial-card__stars"
+            aria-label="5 de 5 estrellas"
+          >
+            <span
+              class="material-symbols-outlined icon-filled"
+              aria-hidden="true"
+            >
+              star
+            </span>
+            <span
+              class="material-symbols-outlined icon-filled"
+              aria-hidden="true"
+            >
+              star
+            </span>
+            <span
+              class="material-symbols-outlined icon-filled"
+              aria-hidden="true"
+            >
+              star
+            </span>
+            <span
+              class="material-symbols-outlined icon-filled"
+              aria-hidden="true"
+            >
+              star
+            </span>
+            <span
+              class="material-symbols-outlined icon-filled"
+              aria-hidden="true"
+            >
+              star
+            </span>
+          </div>
+          <blockquote class="home-testimonial-card__quote">
+            “Tuve una urgencia de madrugada y el equipo médico nos atendió en
+            minutos. Se nota la coordinación y el compromiso humano.”
+          </blockquote>
+          <p class="home-testimonial-card__author">Mariana Zenteno</p>
+          <p class="home-testimonial-card__role">Paciente de Urgencias</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 8. BANNER DE SOLICITUD RÁPIDA DE CITA EN LÍNEA -->
+<section class="home-booking-banner" data-reveal>
+  <div class="container">
+    <div class="home-booking-banner__box">
+      <div class="home-booking-banner__bg">
+        <img
+          src="/images/recepcion-citas-hospital.webp"
+          alt="Recepción moderna de NOVACARE Clínica Integral"
+          width="1100"
+          height="749"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="home-booking-banner__grid">
+        <div class="home-booking-banner__copy">
+          <span class="home-kicker home-kicker--light">Agenda tu consulta</span>
+          <h2 class="home-title home-title--light">
+            Estamos aquí para cuidar de ti
+          </h2>
+          <p class="home-booking-banner__text">
+            Solicita tu cita presencial o teleconsulta en pocos pasos y prepara
+            tu solicitud para confirmarla directamente con nuestro equipo de
+            admisión.
+          </p>
+          <a
+            href="/pacientes-y-citas/#reservar-cita"
+            class="home-btn home-btn--outline-light"
+          >
+            <span>Ir al formulario completo</span>
+            <span class="material-symbols-outlined" aria-hidden="true">
+              arrow_forward
+            </span>
+          </a>
+        </div>
+
+        <form class="home-quick-form" data-home-quick-form>
+          <h3 class="home-quick-form__title">Prepara tu solicitud</h3>
+
+          <label class="home-quick-form__field">
+            <span>Especialidad</span>
+            <select name="especialidad" required>
+              <option value="">Selecciona una especialidad</option>
+              <option value="Cardiología">Cardiología</option>
+              <option value="Pediatría">Pediatría</option>
+              <option value="Neurología">Neurología</option>
+              <option value="Ginecología">Ginecología</option>
+              <option value="Traumatología">Traumatología</option>
+              <option value="Dermatología">Dermatología</option>
+              <option value="Medicina interna">Medicina interna</option>
+              <option value="Oftalmología">Oftalmología</option>
+            </select>
+          </label>
+
+          <label class="home-quick-form__field">
+            <span>Médico preferido</span>
+            <select name="medico">
+              <option value="">Cualquier especialista disponible</option>
+              <option value="Dra. Valeria Mendoza">Dra. Valeria Mendoza</option>
+              <option value="Dr. Alejandro Rojas">Dr. Alejandro Rojas</option>
+              <option value="Dra. Camila Fernández">
+                Dra. Camila Fernández
+              </option>
+              <option value="Dr. Sebastián Vargas">Dr. Sebastián Vargas</option>
+              <option value="Dra. Daniela Suárez">Dra. Daniela Suárez</option>
+              <option value="Dr. Mauricio Herrera">Dr. Mauricio Herrera</option>
+              <option value="Dra. Andrea Salinas">Dra. Andrea Salinas</option>
+              <option value="Dr. Nicolás Méndez">Dr. Nicolás Méndez</option>
+            </select>
+          </label>
+
+          <div class="home-quick-form__row">
+            <label class="home-quick-form__field">
+              <span>Fecha estimada</span>
+              <input type="date" name="fecha" required />
+            </label>
+            <label class="home-quick-form__field">
+              <span>Horario</span>
+              <select name="horario">
+                <option value="Mañana (07:00 - 12:00)">Mañana</option>
+                <option value="Tarde (14:00 - 18:00)">Tarde</option>
+                <option value="Fin de jornada (18:00 - 20:00)">
+                  Fin de jornada
+                </option>
+              </select>
+            </label>
+          </div>
+
+          <button type="submit" class="home-quick-form__submit">
+            <span>Continuar con la solicitud</span>
+            <span class="material-symbols-outlined" aria-hidden="true">
+              arrow_forward
+            </span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. ARTÍCULOS DE SALUD Y BIENESTAR -->
+<section class="home-articles" data-reveal>
+  <div class="container">
+    <div class="home-section-header">
+      <div>
+        <span class="home-kicker">Educación y bienestar</span>
+        <h2 class="home-title">Artículos de salud</h2>
+      </div>
+      <a
+        href="/pacientes-y-citas/#guia-paciente"
+        class="home-btn home-btn--navy"
+      >
+        <span>Guía para pacientes</span>
+        <span class="home-btn__circle-icon" aria-hidden="true">
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="home-articles__grid">
+      <article class="home-article-card">
+        <div class="home-article-card__img-wrap">
+          <img
+            src="/images/articulo-prevencion.webp"
+            alt="Chequeos preventivos y hábitos saludables"
+            width="800"
+            height="533"
+            loading="lazy"
+          />
+        </div>
+        <div class="home-article-card__body">
+          <span class="home-article-card__tag">Prevención</span>
+          <h3 class="home-article-card__title">
+            Consejos de prevención para cada etapa
+          </h3>
+          <p class="home-article-card__excerpt">
+            Controles médicos anuales, vacunación oportuna y detección temprana
+            para proteger tu salud a largo plazo.
+          </p>
+          <button
+            type="button"
+            class="home-article-card__btn"
+            data-article-open
+            data-article-category="Prevención"
+            data-article-title="Consejos de prevención para cada etapa"
+            data-article-summary="Realizar controles preventivos una vez al año permite identificar factores de riesgo antes de que aparezcan síntomas. En NOVACARE recomendamos evaluar presión arterial, perfil lipídico, glucemia y esquema de vacunación acorde a cada edad, además de controles ginecológicos, pediátricos y cardiológicos periódicos."
+          >
+            <span>Leer guía rápida</span>
+            <span class="material-symbols-outlined" aria-hidden="true">
+              arrow_forward
+            </span>
+          </button>
+        </div>
+      </article>
+
+      <article class="home-article-card">
+        <div class="home-article-card__img-wrap">
+          <img
+            src="/images/articulo-nutricion.webp"
+            alt="Alimentación saludable equilibrada"
+            width="800"
+            height="544"
+            loading="lazy"
+          />
+        </div>
+        <div class="home-article-card__body">
+          <span class="home-article-card__tag">Nutrición</span>
+          <h3 class="home-article-card__title">
+            Alimentación saludable en la rutina diaria
+          </h3>
+          <p class="home-article-card__excerpt">
+            Pautas prácticas para equilibrar proteínas, fibra, hidratación y
+            micronutrientes sin complicaciones.
+          </p>
+          <button
+            type="button"
+            class="home-article-card__btn"
+            data-article-open
+            data-article-category="Nutrición"
+            data-article-title="Alimentación saludable en la rutina diaria"
+            data-article-summary="Un plato equilibrado combina la mitad de vegetales frescos, un cuarto de proteínas magras y un cuarto de carbohidratos integrales. Prioriza el agua natural, reduce azúcares añadidos y consulta con nuestros especialistas en Medicina Interna o Endocrinología para un plan adaptado a tu metabolismo."
+          >
+            <span>Leer guía rápida</span>
+            <span class="material-symbols-outlined" aria-hidden="true">
+              arrow_forward
+            </span>
+          </button>
+        </div>
+      </article>
+
+      <article class="home-article-card">
+        <div class="home-article-card__img-wrap">
+          <img
+            src="/images/articulo-cardiologia.webp"
+            alt="Actividad física para la salud cardiovascular"
+            width="800"
+            height="533"
+            loading="lazy"
+          />
+        </div>
+        <div class="home-article-card__body">
+          <span class="home-article-card__tag">Cardiología</span>
+          <h3 class="home-article-card__title">
+            Salud cardiovascular y movimiento
+          </h3>
+          <p class="home-article-card__excerpt">
+            Cómo incorporar actividad física moderada y controlar la presión
+            arterial para cuidar tu corazón.
+          </p>
+          <button
+            type="button"
+            class="home-article-card__btn"
+            data-article-open
+            data-article-category="Cardiología"
+            data-article-title="Salud cardiovascular y movimiento"
+            data-article-summary="Caminar 30 minutos al día cinco veces por semana fortalece el músculo cardíaco, mejora la circulación y reduce el estrés. Antes de iniciar rutinas de mayor intensidad, agenda una evaluación cardiovascular con electrocardiograma en nuestro servicio de Cardiología."
+          >
+            <span>Leer guía rápida</span>
+            <span class="material-symbols-outlined" aria-hidden="true">
+              arrow_forward
+            </span>
+          </button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 10. SHOWCASE ARQUITECTÓNICO DE NOVACARE -->
+<section class="home-architecture" data-reveal>
+  <img
+    src="/images/fachada-clinica-novacare.webp"
+    alt="Edificio moderno de NOVACARE Clínica Integral en Tarija"
+    width="1280"
+    height="851"
+    loading="lazy"
+    class="home-architecture__bg"
+  />
+  <div class="home-architecture__overlay" aria-hidden="true"></div>
+
+  <div class="container home-architecture__inner">
+    <div class="home-architecture__copy">
+      <span class="home-kicker home-kicker--light">
+        Sobre NOVACARE Clínica Integral
+      </span>
+      <h2 class="home-title home-title--light">
+        Una clínica moderna construida para cuidar tu salud
+      </h2>
+      <p class="home-architecture__text">
+        Desde 2011 ofrecemos infraestructura hospitalaria equipada, bioseguridad
+        certificada y un equipo médico multidisciplinario en el corazón de
+        Tarija.
+      </p>
+      <a href="/nosotros/" class="home-btn home-btn--primary">
+        <span>Conoce nuestra historia</span>
+        <span class="material-symbols-outlined" aria-hidden="true">
+          arrow_forward
+        </span>
+      </a>
+    </div>
+
+    <div class="home-architecture__metrics">
+      <div>
+        <strong>15+</strong>
+        <span>Años de confianza</span>
+      </div>
+      <div>
+        <strong>20.000+</strong>
+        <span>Pacientes atendidos</span>
+      </div>
+      <div>
+        <strong>12+</strong>
+        <span>Especialidades activas</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL LECTOR DE ARTÍCULOS DE SALUD -->
+<div
+  class="home-modal"
+  data-article-modal
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="articulo-modal-titulo"
+>
+  <div class="home-modal__backdrop" data-article-close></div>
+  <div class="home-modal__dialog">
+    <button
+      type="button"
+      class="home-modal__close"
+      data-article-close
+      aria-label="Cerrar artículo"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">
+        close
+      </span>
+    </button>
+    <span class="home-article-card__tag" data-modal-category>
+      Prevención
+    </span>
+    <h3 id="articulo-modal-titulo" class="home-modal__title" data-modal-title>
+      Título del artículo
+    </h3>
+    <p class="home-modal__text" data-modal-summary></p>
+    <div class="home-modal__actions">
+      <a
+        href="/pacientes-y-citas/#reservar-cita"
+        class="home-btn home-btn--primary"
+      >
+        <span>Solicitar chequeo médico</span>
+        <span class="material-symbols-outlined" aria-hidden="true">
+          calendar_month
+        </span>
+      </a>
+      <button
+        type="button"
+        class="home-btn home-btn--outline-navy"
+        data-home-whatsapp="orientacionPreventiva"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">
+          chat
+        </span>
+        <span>Consultar por WhatsApp</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./home";
+</script>

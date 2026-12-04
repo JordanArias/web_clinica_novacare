@@ -1,0 +1,16 @@
+{
+  "name": "novacare-clinica-integral",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Sitio web corporativo de NOVACARE – Clínica Integral en Astro",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^5.7.0"
+  }
+}

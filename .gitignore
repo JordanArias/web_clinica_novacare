@@ -1,0 +1,31 @@
+# Dependencias
+node_modules/
+
+# Compilación y caché de Astro
+dist/
+.astro/
+.output/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Archivos del sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Archivos de referencia / documentación interna no parte del sitio web
+documento_tecnico.txt
+Especificación técnica – Estándares de Desarrollo y Organización del Proyecto..txt
+Plantilla web de hospital moderno.png
+Diseño_Stich_IA/

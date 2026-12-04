@@ -1,0 +1,438 @@
+---
+/**
+ * Módulo Equipo Médico – NOVACARE Clínica Integral.
+ * Directorio de 8 médicos especialistas con buscador por nombre,
+ * filtro por especialidad, modal interactivo de perfil y enlaces de cita.
+ */
+import './equipo-medico.css';
+---
+
+<!-- 1. HERO DEL EQUIPO MÉDICO -->
+<section class="eq-hero">
+  <div class="eq-hero__ambient" aria-hidden="true"></div>
+  <div class="container eq-hero__grid">
+    <div class="eq-hero__content">
+      <span class="eq-kicker eq-kicker--light">Directorio médico</span>
+      <h1 class="eq-hero__title">Profesionales comprometidos con <span class="eq-hero__highlight">tu salud</span></h1>
+      <p class="eq-hero__lead">
+        Conoce a nuestro equipo de especialistas, su trayectoria clínica y solicita tu consulta directamente con el profesional que necesitas.
+      </p>
+      <div class="eq-hero__stats">
+        <div>
+          <strong>30+</strong>
+          <span>Especialistas activos</span>
+        </div>
+        <div>
+          <strong>12+</strong>
+          <span>Áreas médicas</span>
+        </div>
+        <div>
+          <strong>100%</strong>
+          <span>Enfoque humano</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="eq-hero__media">
+      <img
+        src="/images/equipo-multidisciplinario.webp"
+        alt="Equipo médico multidisciplinario de NOVACARE Clínica Integral"
+        width="1100"
+        height="1650"
+        fetchpriority="high"
+      />
+    </div>
+  </div>
+</section>
+
+<!-- 2. BUSCADOR POR NOMBRE Y FILTRO POR ESPECIALIDAD -->
+<section class="eq-controls-bar">
+  <div class="container eq-controls-bar__grid">
+    <div class="eq-search">
+      <span class="material-symbols-outlined eq-search__icon" aria-hidden="true">search</span>
+      <input
+        id="buscador-medicos"
+        type="search"
+        placeholder="Buscar médico por nombre (ej. Valeria, Rojas...)"
+        aria-label="Buscar médico por nombre"
+        data-eq-search
+      />
+    </div>
+
+    <div class="eq-select-wrap">
+      <label for="filtro-especialidad-medicos" class="sr-only">Filtrar por especialidad</label>
+      <select id="filtro-especialidad-medicos" data-eq-specialty>
+        <option value="todas">Todas las especialidades</option>
+        <option value="cardiologia">Cardiología</option>
+        <option value="traumatologia">Traumatología</option>
+        <option value="pediatria">Pediatría</option>
+        <option value="neurologia">Neurología</option>
+        <option value="ginecologia">Ginecología</option>
+        <option value="medicina interna">Medicina interna</option>
+        <option value="dermatologia">Dermatología</option>
+        <option value="oftalmologia">Oftalmología</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<!-- 3. DIRECTORIO DE 8 ESPECIALISTAS -->
+<section class="eq-directory">
+  <div class="container">
+    <div class="eq-directory__meta">
+      <p class="eq-directory__count" data-eq-count>Mostrando 8 de 8 especialistas</p>
+    </div>
+
+    <div class="eq-grid" data-eq-grid>
+      <article class="eq-card" data-eq-card data-name="valeria mendoza" data-specialty="cardiologia">
+        <div class="eq-card__photo-wrap">
+          <img src="/images/medico-valeria-mendoza.webp" alt="Dra. Valeria Mendoza" width="640" height="960" loading="lazy" />
+          <span class="eq-card__exp">14 años exp.</span>
+        </div>
+        <div class="eq-card__body">
+          <span class="eq-card__specialty">Cardiología</span>
+          <h2 class="eq-card__name">Dra. Valeria Mendoza</h2>
+          <p class="eq-card__bio">Especialista en prevención cardiovascular, ecocardiografía y manejo de hipertensión.</p>
+          <div class="eq-card__actions">
+            <button
+              type="button"
+              class="eq-card__btn eq-card__btn--ghost"
+              data-profile-open
+              data-doc-name="Dra. Valeria Mendoza"
+              data-doc-specialty="Cardiología"
+              data-doc-exp="14 años de experiencia clínica"
+              data-doc-photo="/images/medico-valeria-mendoza.webp"
+              data-doc-bio="Especialista en prevención cardiovascular, ecocardiografía Doppler y manejo integral de hipertensión arterial y arritmias."
+              data-doc-schedule="Lunes, Miércoles y Viernes · 08:30 a 13:00 y 15:00 a 18:30"
+              data-doc-wa="valeriaMendoza"
+            >
+              Ver perfil
+            </button>
+            <a href="/pacientes-y-citas/?especialidad=Cardiolog%C3%ADa&medico=Dra.%20Valeria%20Mendoza#reservar-cita" class="eq-card__btn eq-card__btn--primary">
+              Reservar cita
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="eq-card" data-eq-card data-name="alejandro rojas" data-specialty="traumatologia">
+        <div class="eq-card__photo-wrap">
+          <img src="/images/medico-alejandro-rojas.webp" alt="Dr. Alejandro Rojas" width="640" height="427" loading="lazy" />
+          <span class="eq-card__exp">16 años exp.</span>
+        </div>
+        <div class="eq-card__body">
+          <span class="eq-card__specialty">Traumatología</span>
+          <h2 class="eq-card__name">Dr. Alejandro Rojas</h2>
+          <p class="eq-card__bio">Cirugía ortopédica, lesiones articulares y rehabilitación traumatológica integral.</p>
+          <div class="eq-card__actions">
+            <button
+              type="button"
+              class="eq-card__btn eq-card__btn--ghost"
+              data-profile-open
+              data-doc-name="Dr. Alejandro Rojas"
+              data-doc-specialty="Traumatología"
+              data-doc-exp="16 años de experiencia clínica"
+              data-doc-photo="/images/medico-alejandro-rojas.webp"
+              data-doc-bio="Especialista en cirugía ortopédica, artroscopía de rodilla y hombro, manejo de fracturas y medicina deportiva."
+              data-doc-schedule="Lunes a Viernes · 09:00 a 12:30 y 15:30 a 19:00"
+              data-doc-wa="alejandroRojas"
+            >
+              Ver perfil
+            </button>
+            <a href="/pacientes-y-citas/?especialidad=Traumatolog%C3%ADa&medico=Dr.%20Alejandro%20Rojas#reservar-cita" class="eq-card__btn eq-card__btn--primary">
+              Reservar cita
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="eq-card" data-eq-card data-name="camila fernandez" data-specialty="pediatria">
+        <div class="eq-card__photo-wrap">
+          <img src="/images/medico-camila-fernandez.webp" alt="Dra. Camila Fernández" width="640" height="960" loading="lazy" />
+          <span class="eq-card__exp">11 años exp.</span>
+        </div>
+        <div class="eq-card__body">
+          <span class="eq-card__specialty">Pediatría</span>
+          <h2 class="eq-card__name">Dra. Camila Fernández</h2>
+          <p class="eq-card__bio">Control del niño sano, inmunizaciones y atención pediátrica ambulatoria.</p>
+          <div class="eq-card__actions">
+            <button
+              type="button"
+              class="eq-card__btn eq-card__btn--ghost"
+              data-profile-open
+              data-doc-name="Dra. Camila Fernández"
+              data-doc-specialty="Pediatría"
+              data-doc-exp="11 años de experiencia clínica"
+              data-doc-photo="/images/medico-camila-fernandez.webp"
+              data-doc-bio="Acompañamiento integral desde recién nacidos hasta adolescentes: control de crecimiento, esquema de vacunación y pediatría preventiva."
+              data-doc-schedule="Lunes a Sábado · 08:00 a 13:00"
+              data-doc-wa="camilaFernandez"
+            >
+              Ver perfil
+            </button>
+            <a href="/pacientes-y-citas/?especialidad=Pediatr%C3%ADa&medico=Dra.%20Camila%20Fern%C3%A1ndez#reservar-cita" class="eq-card__btn eq-card__btn--primary">
+              Reservar cita
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="eq-card" data-eq-card data-name="sebastian vargas" data-specialty="neurologia">
+        <div class="eq-card__photo-wrap">
+          <img src="/images/medico-sebastian-vargas.webp" alt="Dr. Sebastián Vargas" width="640" height="800" loading="lazy" />
+          <span class="eq-card__exp">13 años exp.</span>
+        </div>
+        <div class="eq-card__body">
+          <span class="eq-card__specialty">Neurología</span>
+          <h2 class="eq-card__name">Dr. Sebastián Vargas</h2>
+          <p class="eq-card__bio">Diagnóstico y manejo de cefaleas, trastornos del sueño y patologías neuromusculares.</p>
+          <div class="eq-card__actions">
+            <button
+              type="button"
+              class="eq-card__btn eq-card__btn--ghost"
+              data-profile-open
+              data-doc-name="Dr. Sebastián Vargas"
+              data-doc-specialty="Neurología"
+              data-doc-exp="13 años de experiencia clínica"
+              data-doc-photo="/images/medico-sebastian-vargas.webp"
+              data-doc-bio="Evaluación neurológica integral de migrañas, trastornos del sueño, epilepsia y enfermedades neurovasculares."
+              data-doc-schedule="Martes, Jueves y Sábado · 09:00 a 12:30 y 15:00 a 18:30"
+              data-doc-wa="sebastianVargas"
+            >
+              Ver perfil
+            </button>
+            <a href="/pacientes-y-citas/?especialidad=Neurolog%C3%ADa&medico=Dr.%20Sebasti%C3%A1n%20Vargas#reservar-cita" class="eq-card__btn eq-card__btn--primary">
+              Reservar cita
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="eq-card" data-eq-card data-name="daniela suarez" data-specialty="ginecologia">
+        <div class="eq-card__photo-wrap">
+          <img src="/images/medico-daniela-suarez.webp" alt="Dra. Daniela Suárez" width="640" height="988" loading="lazy" />
+          <span class="eq-card__exp">12 años exp.</span>
+        </div>
+        <div class="eq-card__body">
+          <span class="eq-card__specialty">Ginecología</span>
+          <h2 class="eq-card__name">Dra. Daniela Suárez</h2>
+          <p class="eq-card__bio">Salud femenina integral, control ginecológico preventivo y seguimiento obstétrico.</p>
+          <div class="eq-card__actions">
+            <button
+              type="button"
+              class="eq-card__btn eq-card__btn--ghost"
+              data-profile-open
+              data-doc-name="Dra. Daniela Suárez"
+              data-doc-specialty="Ginecología"
+              data-doc-exp="12 años de experiencia clínica"
+              data-doc-photo="/images/medico-daniela-suarez.webp"
+              data-doc-bio="Especialista en ginecología preventiva, control prenatal de bajo y alto riesgo, ecografía gineco-obstétrica y salud hormonal femenina."
+              data-doc-schedule="Lunes a Viernes · 14:00 a 19:30"
+              data-doc-wa="danielaSuarez"
+            >
+              Ver perfil
+            </button>
+            <a href="/pacientes-y-citas/?especialidad=Ginecolog%C3%ADa&medico=Dra.%20Daniela%20Su%C3%A1rez#reservar-cita" class="eq-card__btn eq-card__btn--primary">
+              Reservar cita
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="eq-card" data-eq-card data-name="mauricio herrera" data-specialty="medicina interna">
+        <div class="eq-card__photo-wrap">
+          <img src="/images/medico-mauricio-herrera.webp" alt="Dr. Mauricio Herrera" width="640" height="960" loading="lazy" />
+          <span class="eq-card__exp">18 años exp.</span>
+        </div>
+        <div class="eq-card__body">
+          <span class="eq-card__specialty">Medicina interna</span>
+          <h2 class="eq-card__name">Dr. Mauricio Herrera</h2>
+          <p class="eq-card__bio">Evaluación clínica del adulto, medicina preventiva y control metabólico integral.</p>
+          <div class="eq-card__actions">
+            <button
+              type="button"
+              class="eq-card__btn eq-card__btn--ghost"
+              data-profile-open
+              data-doc-name="Dr. Mauricio Herrera"
+              data-doc-specialty="Medicina interna"
+              data-doc-exp="18 años de experiencia clínica"
+              data-doc-photo="/images/medico-mauricio-herrera.webp"
+              data-doc-bio="Referente en chequeos ejecutivos y preventivos, manejo coordinado de enfermedades crónicas, diabetes y evaluación preoperatoria."
+              data-doc-schedule="Lunes a Viernes · 08:00 a 12:30 y 15:00 a 18:00"
+              data-doc-wa="mauricioHerrera"
+            >
+              Ver perfil
+            </button>
+            <a href="/pacientes-y-citas/?especialidad=Medicina%20interna&medico=Dr.%20Mauricio%20Herrera#reservar-cita" class="eq-card__btn eq-card__btn--primary">
+              Reservar cita
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="eq-card" data-eq-card data-name="andrea salinas" data-specialty="dermatologia">
+        <div class="eq-card__photo-wrap">
+          <img src="/images/medico-andrea-salinas.webp" alt="Dra. Andrea Salinas" width="640" height="436" loading="lazy" />
+          <span class="eq-card__exp">10 años exp.</span>
+        </div>
+        <div class="eq-card__body">
+          <span class="eq-card__specialty">Dermatología</span>
+          <h2 class="eq-card__name">Dra. Andrea Salinas</h2>
+          <p class="eq-card__bio">Dermatología clínica, evaluación de lunares y tratamiento de afecciones cutáneas.</p>
+          <div class="eq-card__actions">
+            <button
+              type="button"
+              class="eq-card__btn eq-card__btn--ghost"
+              data-profile-open
+              data-doc-name="Dra. Andrea Salinas"
+              data-doc-specialty="Dermatología"
+              data-doc-exp="10 años de experiencia clínica"
+              data-doc-photo="/images/medico-andrea-salinas.webp"
+              data-doc-bio="Dermatoscopía digital para control de lunares, tratamiento clínico de dermatitis, acné, alergias cutáneas y salud capilar."
+              data-doc-schedule="Lunes, Miércoles y Jueves · 14:30 a 19:30"
+              data-doc-wa="andreaSalinas"
+            >
+              Ver perfil
+            </button>
+            <a href="/pacientes-y-citas/?especialidad=Dermatolog%C3%ADa&medico=Dra.%20Andrea%20Salinas#reservar-cita" class="eq-card__btn eq-card__btn--primary">
+              Reservar cita
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="eq-card" data-eq-card data-name="nicolas mendez" data-specialty="oftalmologia">
+        <div class="eq-card__photo-wrap">
+          <img src="/images/medico-nicolas-mendez.webp" alt="Dr. Nicolás Méndez" width="640" height="360" loading="lazy" />
+          <span class="eq-card__exp">13 años exp.</span>
+        </div>
+        <div class="eq-card__body">
+          <span class="eq-card__specialty">Oftalmología</span>
+          <h2 class="eq-card__name">Dr. Nicolás Méndez</h2>
+          <p class="eq-card__bio">Salud visual, detección temprana de glaucoma, cataratas y cirugía ocular.</p>
+          <div class="eq-card__actions">
+            <button
+              type="button"
+              class="eq-card__btn eq-card__btn--ghost"
+              data-profile-open
+              data-doc-name="Dr. Nicolás Méndez"
+              data-doc-specialty="Oftalmología"
+              data-doc-exp="13 años de experiencia clínica"
+              data-doc-photo="/images/medico-nicolas-mendez.webp"
+              data-doc-bio="Diagnóstico oftalmológico completo, control de presión intraocular, manejo de glaucoma, cataratas y microcirugía ocular."
+              data-doc-schedule="Martes, Jueves y Viernes · 08:30 a 12:30 y 15:00 a 18:30"
+              data-doc-wa="nicolasMendez"
+            >
+              Ver perfil
+            </button>
+            <a href="/pacientes-y-citas/?especialidad=Oftalmolog%C3%ADa&medico=Dr.%20Nicol%C3%A1s%20M%C3%A9ndez#reservar-cita" class="eq-card__btn eq-card__btn--primary">
+              Reservar cita
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="eq-empty" data-eq-empty hidden>
+      <span class="material-symbols-outlined eq-empty__icon" aria-hidden="true">person_search</span>
+      <h3>No se encontraron médicos con esos filtros</h3>
+      <p>Intenta con otro nombre o selecciona todas las especialidades.</p>
+      <button type="button" class="eq-btn eq-btn--navy" data-eq-reset>Mostrar todo el equipo</button>
+    </div>
+  </div>
+</section>
+
+<!-- 4. TRABAJO MULTIDISCIPLINARIO -->
+<section class="eq-teamwork" data-reveal>
+  <div class="container eq-teamwork__grid">
+    <div class="eq-teamwork__media">
+      <img
+        src="/images/consulta-paciente-cuidado.webp"
+        alt="Atención médica coordinada en NOVACARE Clínica Integral"
+        width="1100"
+        height="717"
+        loading="lazy"
+      />
+    </div>
+    <div class="eq-teamwork__content">
+      <span class="eq-kicker">Trabajo multidisciplinario</span>
+      <h2 class="eq-title">Un equipo humano que marca la diferencia</h2>
+      <p class="eq-text">
+        Nuestros médicos trabajan de manera coordinada entre especialidades para ofrecerte diagnósticos integrales, evitar traslados innecesarios y acompañarte en todo tu proceso de recuperación.
+      </p>
+      <a href="/pacientes-y-citas/#reservar-cita" class="eq-btn eq-btn--primary">
+        <span>Agendar con un especialista</span>
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 5. BANNER DE RESERVA -->
+<section class="eq-cta-band" data-reveal>
+  <div class="container">
+    <div class="eq-cta-box">
+      <div>
+        <span class="eq-kicker eq-kicker--light">Agenda tu consulta</span>
+        <h2 class="eq-title eq-title--light">Reserva tu consulta hoy mismo</h2>
+        <p class="eq-cta-box__text">
+          Elige a tu médico de preferencia, fecha y horario estimado en pocos pasos.
+        </p>
+      </div>
+      <div class="eq-cta-box__actions">
+        <a href="/pacientes-y-citas/#reservar-cita" class="eq-btn eq-btn--primary">
+          <span>Reservar cita</span>
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+        </a>
+        <button type="button" class="eq-btn eq-btn--sky" data-eq-whatsapp="consultaEquipo">
+          <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+          <span>Consultar por WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL DE PERFIL MÉDICO -->
+<div class="eq-modal" data-eq-modal hidden role="dialog" aria-modal="true" aria-labelledby="perfil-medico-nombre">
+  <div class="eq-modal__backdrop" data-profile-close></div>
+  <div class="eq-modal__dialog">
+    <button type="button" class="eq-modal__close" data-profile-close aria-label="Cerrar perfil">
+      <span class="material-symbols-outlined" aria-hidden="true">close</span>
+    </button>
+
+    <div class="eq-modal__header">
+      <img src="" alt="" class="eq-modal__photo" data-profile-photo />
+      <div>
+        <span class="eq-card__specialty" data-profile-specialty>Especialidad</span>
+        <h3 id="perfil-medico-nombre" class="eq-modal__name" data-profile-name>Nombre del profesional</h3>
+        <p class="eq-modal__exp" data-profile-exp></p>
+      </div>
+    </div>
+
+    <p class="eq-modal__bio" data-profile-bio></p>
+
+    <div class="eq-modal__schedule">
+      <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+      <div>
+        <strong>Horarios referenciales de atención</strong>
+        <p data-profile-schedule></p>
+      </div>
+    </div>
+
+    <div class="eq-modal__actions">
+      <a href="/pacientes-y-citas/#reservar-cita" class="eq-btn eq-btn--primary" data-profile-book-link>
+        <span>Solicitar cita</span>
+        <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+      </a>
+      <button type="button" class="eq-btn eq-btn--outline-navy" data-profile-wa-btn>
+        <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+        <span>Consultar por WhatsApp</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import './equipo-medico';
+</script>

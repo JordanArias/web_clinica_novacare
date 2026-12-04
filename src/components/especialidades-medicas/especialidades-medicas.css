@@ -1,0 +1,536 @@
+/* ==========================================
+   1. ELEMENTOS BASE DEL MÓDULO ESPECIALIDADES
+========================================== */
+
+.esp-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-blue);
+  margin-bottom: 0.5rem;
+}
+
+.esp-kicker--light {
+  color: var(--color-cyan-accent);
+}
+
+.esp-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.4vw, 2.45rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--color-navy);
+}
+
+.esp-title--light {
+  color: var(--color-white);
+}
+
+.esp-section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.esp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.45rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-size: 0.94rem;
+  font-weight: 600;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.esp-btn:hover {
+  transform: translateY(-2px);
+}
+
+.esp-btn--primary {
+  background: linear-gradient(135deg, #0b8ce8 0%, var(--color-blue) 100%);
+  color: var(--color-white);
+  box-shadow: 0 12px 24px rgba(8, 121, 201, 0.34);
+}
+
+.esp-btn--navy {
+  background: var(--color-navy);
+  color: var(--color-white);
+}
+
+.esp-btn--navy:hover {
+  background: var(--color-blue);
+}
+
+.esp-btn--sky {
+  background: var(--color-sky);
+  color: var(--color-navy);
+}
+
+.esp-btn--sky:hover {
+  background: var(--color-white);
+}
+
+/* ==========================================
+   2. HERO DE ESPECIALIDADES
+========================================== */
+
+.esp-hero {
+  position: relative;
+  background: linear-gradient(135deg, #051c33 0%, #092d4e 55%, #0e4476 100%);
+  color: var(--color-white);
+  padding-block: 3.25rem 3.5rem;
+  overflow: hidden;
+}
+
+.esp-hero__ambient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 30%, rgba(78, 200, 255, 0.2) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+.esp-hero__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.esp-hero__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.esp-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.8vw, 3.3rem);
+  font-weight: 800;
+  line-height: 1.08;
+}
+
+.esp-hero__highlight {
+  color: var(--color-cyan-accent);
+}
+
+.esp-hero__lead {
+  font-size: 1.05rem;
+  color: rgba(221, 242, 252, 0.85);
+  max-width: 52ch;
+}
+
+.esp-hero__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding-top: 0.35rem;
+}
+
+.esp-hero__pills > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(221, 242, 252, 0.2);
+  font-size: 0.84rem;
+  color: var(--color-sky);
+}
+
+.esp-hero__media {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid rgba(221, 242, 252, 0.2);
+  box-shadow: 0 20px 50px rgba(3, 16, 30, 0.42);
+}
+
+.esp-hero__media img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+/* ==========================================
+   3. BUSCADOR Y FILTROS
+========================================== */
+
+.esp-controls-bar {
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  padding-block: 1.25rem;
+  box-shadow: 0 4px 16px rgba(9, 45, 78, 0.04);
+}
+
+.esp-controls-bar__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.esp-search {
+  position: relative;
+  flex: 1;
+  max-width: 440px;
+}
+
+.esp-search__icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.esp-search input {
+  width: 100%;
+  padding: 0.78rem 1rem 0.78rem 2.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: var(--color-gray-light);
+  color: var(--color-navy);
+  font-size: 0.94rem;
+}
+
+.esp-search input:focus {
+  border-color: var(--color-blue);
+  background: var(--color-white);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(8, 121, 201, 0.16);
+}
+
+.esp-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.esp-filter-btn {
+  padding: 0.58rem 1.1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+  color: var(--color-navy);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.esp-filter-btn:hover {
+  background: var(--color-sky-soft);
+  border-color: var(--color-blue);
+}
+
+.esp-filter-btn.is-active {
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+/* ==========================================
+   4. CATÁLOGO DE ESPECIALIDADES
+========================================== */
+
+.esp-catalog {
+  background: linear-gradient(180deg, var(--color-sky-soft) 0%, var(--color-gray-light) 100%);
+  padding-block: 3rem 4.5rem;
+}
+
+.esp-catalog__meta {
+  margin-bottom: 1.5rem;
+}
+
+.esp-catalog__count {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.esp-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.esp-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.6rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.esp-card[hidden] {
+  display: none;
+}
+
+.esp-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(8, 121, 201, 0.36);
+}
+
+.esp-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.esp-card__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.esp-card__icon--rose { background: #feecef; color: #c92a54; }
+.esp-card__icon--teal { background: #e2f7f4; color: #0e8a7e; }
+.esp-card__icon--blue { background: #e5f2ff; color: var(--color-blue); }
+.esp-card__icon--violet { background: #f1e9fe; color: #7039c7; }
+.esp-card__icon--cyan { background: #dff6ff; color: #027db0; }
+.esp-card__icon--amber { background: #fff3e0; color: #c26a0a; }
+
+.esp-card__badge {
+  padding: 0.26rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-gray-light);
+  border: 1px solid var(--color-border);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.esp-card__title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.esp-card__desc {
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  flex: 1;
+}
+
+.esp-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--color-gray-light);
+}
+
+.esp-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-blue);
+  transition: color var(--transition-fast);
+}
+
+.esp-card__link:hover {
+  color: var(--color-navy);
+}
+
+.esp-card__wa {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(31, 168, 85, 0.25);
+  background: #eaf9f0;
+  color: var(--color-whatsapp);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.esp-card__wa:hover {
+  background: var(--color-whatsapp);
+  color: var(--color-white);
+}
+
+.esp-empty {
+  margin-top: 1.5rem;
+  background: var(--color-white);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 3rem 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.esp-empty[hidden] {
+  display: none;
+}
+
+.esp-empty__icon {
+  font-size: 2.5rem;
+  color: var(--color-blue);
+}
+
+/* ==========================================
+   5. MÉDICOS DISPONIBLES
+========================================== */
+
+.esp-doctors {
+  background: var(--color-white);
+  padding-block: 4.5rem;
+}
+
+.esp-doctors__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+.esp-doctor-mini {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-gray-light);
+  border: 1px solid var(--color-border);
+  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.esp-doctor-mini:hover {
+  transform: translateY(-3px);
+  background: var(--color-white);
+  border-color: var(--color-blue);
+  box-shadow: var(--shadow-sm);
+}
+
+.esp-doctor-mini img {
+  width: 68px;
+  height: 68px;
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+  object-position: center top;
+  flex-shrink: 0;
+  border: 3px solid var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.esp-doctor-mini h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.esp-doctor-mini p {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-blue);
+}
+
+/* ==========================================
+   6. BANNER FINAL
+========================================== */
+
+.esp-cta-band {
+  background: var(--color-gray-light);
+  padding-block: 3.5rem 4.5rem;
+}
+
+.esp-cta-box {
+  background: linear-gradient(125deg, var(--color-navy-deep) 0%, var(--color-navy) 65%, #114b80 100%);
+  border-radius: var(--radius-xl);
+  padding: 2.25rem 1.75rem;
+  color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.esp-cta-box__text {
+  margin-top: 0.45rem;
+  color: rgba(221, 242, 252, 0.84);
+  max-width: 54ch;
+}
+
+.esp-cta-box__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+/* ==========================================
+   7. RESPONSIVE (MOBILE FIRST)
+========================================== */
+
+@media (min-width: 640px) {
+  .esp-grid,
+  .esp-doctors__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .esp-section-header {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+@media (min-width: 1024px) {
+  .esp-hero__grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 3rem;
+  }
+
+  .esp-hero__media img {
+    height: 310px;
+  }
+
+  .esp-controls-bar__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .esp-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .esp-doctors__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .esp-cta-box {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3rem;
+  }
+}

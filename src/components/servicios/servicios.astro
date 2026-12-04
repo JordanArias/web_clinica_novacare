@@ -1,0 +1,347 @@
+---
+/**
+ * Módulo Servicios Clínicos – NOVACARE Clínica Integral.
+ * Presenta los 9 servicios hospitalarios con filtro interactivo,
+ * sección de tecnología y bioseguridad, preguntas frecuentes y contacto.
+ */
+import './servicios.css';
+---
+
+<!-- 1. HERO DE SERVICIOS CLÍNICOS -->
+<section class="srv-hero">
+  <div class="srv-hero__ambient" aria-hidden="true"></div>
+  <div class="container srv-hero__grid">
+    <div class="srv-hero__content">
+      <span class="srv-kicker srv-kicker--light">Diagnóstico, tratamiento y urgencias</span>
+      <h1 class="srv-hero__title">Servicios médicos <span class="srv-hero__highlight">integrales</span></h1>
+      <p class="srv-hero__lead">
+        Tecnología, experiencia y atención especializada en un solo lugar para responder con precisión a cada necesidad clínica, desde análisis rutinarios hasta atención crítica las 24 horas.
+      </p>
+      <div class="srv-hero__actions">
+        <a href="#catalogo-servicios" class="srv-btn srv-btn--primary">
+          <span>Ver catálogo de servicios</span>
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span>
+        </a>
+        <button type="button" class="srv-btn srv-btn--outline-light" data-srv-whatsapp="consultaGeneral">
+          <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+          <span>Consultar preparación y horarios</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="srv-hero__media">
+      <img
+        src="/images/servicios-atencion-integral.webp"
+        alt="Personal sanitario de NOVACARE brindando atención hospitalaria integral"
+        width="1100"
+        height="733"
+        fetchpriority="high"
+      />
+    </div>
+  </div>
+</section>
+
+<!-- 2. CATÁLOGO DE 9 SERVICIOS CLÍNICOS CON FILTRO -->
+<section id="catalogo-servicios" class="srv-catalog" data-reveal>
+  <div class="container">
+    <div class="srv-catalog__head">
+      <div>
+        <span class="srv-kicker">Cobertura asistencial completa</span>
+        <h2 class="srv-title">Nuestros servicios hospitalarios</h2>
+      </div>
+
+      <div class="srv-filters" role="group" aria-label="Filtrar servicios clínicos">
+        <button type="button" class="srv-filter-btn is-active" data-srv-filter="todos" aria-pressed="true">Todos (9)</button>
+        <button type="button" class="srv-filter-btn" data-srv-filter="diagnostico" aria-pressed="false">Diagnóstico</button>
+        <button type="button" class="srv-filter-btn" data-srv-filter="hospitalario" aria-pressed="false">Cirugía y hospitalización</button>
+        <button type="button" class="srv-filter-btn" data-srv-filter="prevencion" aria-pressed="false">Bienestar y virtual</button>
+      </div>
+    </div>
+
+    <!-- Servicios con fotografía destacada -->
+    <div class="srv-grid">
+      <article class="srv-card srv-card--photo" data-srv-card data-category="diagnostico">
+        <div class="srv-card__photo-wrap">
+          <img src="/images/laboratorio-clinico.webp" alt="Laboratorio clínico de NOVACARE" width="1000" height="666" loading="lazy" />
+          <span class="srv-card__pill">Diagnóstico</span>
+        </div>
+        <div class="srv-card__body">
+          <h3 class="srv-card__title">Laboratorio clínico</h3>
+          <p class="srv-card__desc">
+            Análisis y estudios de laboratorio automatizados con trazabilidad de muestras y entrega digital oportuna.
+          </p>
+          <div class="srv-card__footer">
+            <button type="button" class="srv-card__wa-btn" data-srv-whatsapp="laboratorio">
+              <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+              <span>Consultar requisitos</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="srv-card srv-card--photo" data-srv-card data-category="diagnostico">
+        <div class="srv-card__photo-wrap">
+          <img src="/images/imagenologia-resonancia.webp" alt="Diagnóstico por imágenes en NOVACARE" width="1000" height="666" loading="lazy" />
+          <span class="srv-card__pill">Diagnóstico</span>
+        </div>
+        <div class="srv-card__body">
+          <h3 class="srv-card__title">Imagenología</h3>
+          <p class="srv-card__desc">
+            Radiografías digitales, ecografías Doppler, tomografía multicorte y resonancia magnética de alta definición.
+          </p>
+          <div class="srv-card__footer">
+            <button type="button" class="srv-card__wa-btn" data-srv-whatsapp="imagenologia">
+              <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+              <span>Consultar estudios</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="srv-card srv-card--photo" data-srv-card data-category="hospitalario">
+        <div class="srv-card__photo-wrap">
+          <img src="/images/quirofano-tecnologia.webp" alt="Quirófanos y cirugía en NOVACARE" width="1100" height="1167" loading="lazy" />
+          <span class="srv-card__pill">Cirugía y hospitalización</span>
+        </div>
+        <div class="srv-card__body">
+          <h3 class="srv-card__title">Cirugía</h3>
+          <p class="srv-card__desc">
+            Procedimientos quirúrgicos especializados y cirugía mínimamente invasiva en quirófanos de alta complejidad.
+          </p>
+          <div class="srv-card__footer">
+            <button type="button" class="srv-card__wa-btn" data-srv-whatsapp="cirugia">
+              <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+              <span>Solicitar orientación</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="srv-card srv-card--photo" data-srv-card data-category="hospitalario">
+        <div class="srv-card__photo-wrap">
+          <img src="/images/urgencias-guardia.webp" alt="Servicio de urgencias 24 horas en NOVACARE" width="1000" height="665" loading="lazy" />
+          <span class="srv-card__pill">Guardia 24h</span>
+        </div>
+        <div class="srv-card__body">
+          <h3 class="srv-card__title">Urgencias</h3>
+          <p class="srv-card__desc">
+            Atención médica inmediata las 24 horas con triaje priorizado, soporte vital y respaldo diagnóstico directo.
+          </p>
+          <div class="srv-card__footer">
+            <a href="tel:+59146642080" class="srv-card__tel-btn">
+              <span class="material-symbols-outlined" aria-hidden="true">call</span>
+              <span>Central: +591 4 664 2080</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="srv-card srv-card--photo" data-srv-card data-category="hospitalario">
+        <div class="srv-card__photo-wrap">
+          <img src="/images/habitacion-hospitalizacion.webp" alt="Habitaciones de hospitalización en NOVACARE" width="1000" height="625" loading="lazy" />
+          <span class="srv-card__pill">Hospitalización</span>
+        </div>
+        <div class="srv-card__body">
+          <h3 class="srv-card__title">Hospitalización</h3>
+          <p class="srv-card__desc">
+            Espacios preparados para la recuperación confortable con monitoreo permanente y enfermería continua.
+          </p>
+          <div class="srv-card__footer">
+            <button type="button" class="srv-card__wa-btn" data-srv-whatsapp="hospitalizacion">
+              <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+              <span>Información de admisión</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="srv-card srv-card--icon" data-srv-card data-category="hospitalario">
+        <span class="srv-card__icon-box"><span class="material-symbols-outlined" aria-hidden="true">monitor_heart</span></span>
+        <h3 class="srv-card__title">Unidad de cuidados intensivos</h3>
+        <p class="srv-card__desc">
+          Monitoreo multiparamétrico y atención especializada permanente para pacientes críticos con soporte avanzado.
+        </p>
+        <div class="srv-card__footer">
+          <button type="button" class="srv-card__wa-btn" data-srv-whatsapp="uci">
+            <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+            <span>Consultar información</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="srv-card srv-card--icon" data-srv-card data-category="prevencion">
+        <span class="srv-card__icon-box"><span class="material-symbols-outlined" aria-hidden="true">physical_therapy</span></span>
+        <h3 class="srv-card__title">Rehabilitación</h3>
+        <p class="srv-card__desc">
+          Fisioterapia y recuperación funcional personalizada postoperatoria, traumatológica o deportiva.
+        </p>
+        <div class="srv-card__footer">
+          <button type="button" class="srv-card__wa-btn" data-srv-whatsapp="rehabilitacion">
+            <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+            <span>Consultar sesiones</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="srv-card srv-card--icon" data-srv-card data-category="prevencion">
+        <span class="srv-card__icon-box"><span class="material-symbols-outlined" aria-hidden="true">video_call</span></span>
+        <h3 class="srv-card__title">Telemedicina</h3>
+        <p class="srv-card__desc">
+          Consultas médicas a distancia para seguimiento, orientación clínica y lectura oportuna de estudios.
+        </p>
+        <div class="srv-card__footer">
+          <a href="/pacientes-y-citas/#reservar-cita" class="srv-card__link-btn">
+            <span>Solicitar teleconsulta</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="srv-card srv-card--icon" data-srv-card data-category="prevencion">
+        <span class="srv-card__icon-box"><span class="material-symbols-outlined" aria-hidden="true">vaccines</span></span>
+        <h3 class="srv-card__title">Vacunatorio</h3>
+        <p class="srv-card__desc">
+          Prevención y protección de la salud para niños, adultos y viajeros bajo estricta cadena de frío.
+        </p>
+        <div class="srv-card__footer">
+          <button type="button" class="srv-card__wa-btn" data-srv-whatsapp="vacunatorio">
+            <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+            <span>Consultar vacunas</span>
+          </button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3. TECNOLOGÍA Y CALIDAD / SEGURIDAD DEL PACIENTE -->
+<section class="srv-standards" data-reveal>
+  <div class="container srv-standards__grid">
+    <div class="srv-standards__card srv-standards__card--navy">
+      <span class="srv-kicker srv-kicker--light">Innovación clínica</span>
+      <h2 class="srv-title srv-title--light">Tecnología al servicio del diagnóstico</h2>
+      <ul class="srv-standards__list">
+        <li>
+          <span class="material-symbols-outlined" aria-hidden="true">biotech</span>
+          <span><strong>Equipos de diagnóstico modernos:</strong> Sistemas digitales que reducen tiempos de espera y aumentan la precisión.</span>
+        </li>
+        <li>
+          <span class="material-symbols-outlined" aria-hidden="true">domain</span>
+          <span><strong>Instalaciones especializadas:</strong> Áreas diferenciadas para consulta externa, urgencias, laboratorio y cirugía.</span>
+        </li>
+        <li>
+          <span class="material-symbols-outlined" aria-hidden="true">badge</span>
+          <span><strong>Personal capacitado:</strong> Enfermería, bioquímicos y técnicos en formación clínica continua.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="srv-standards__card srv-standards__card--light">
+      <span class="srv-kicker">Estándares asistenciales</span>
+      <h2 class="srv-title">Calidad y seguridad del paciente</h2>
+      <ul class="srv-standards__list srv-standards__list--dark">
+        <li>
+          <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+          <span><strong>Protocolos de atención:</strong> Guías clínicas estandarizadas y verificación segura de medicación.</span>
+        </li>
+        <li>
+          <span class="material-symbols-outlined" aria-hidden="true">sanitizer</span>
+          <span><strong>Higiene y bioseguridad:</strong> Esterilización certificada y control estricto de ambientes clínicos.</span>
+        </li>
+        <li>
+          <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
+          <span><strong>Atención centrada en el paciente:</strong> Información clara sobre cada procedimiento y consentimiento informado.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4. PREGUNTAS FRECUENTES SOBRE SERVICIOS (ACORDEÓN INTERACTIVO) -->
+<section class="srv-faq" data-reveal>
+  <div class="container srv-faq__wrap">
+    <div class="srv-faq__head">
+      <span class="srv-kicker">Dudas frecuentes</span>
+      <h2 class="srv-title">Preguntas frecuentes sobre los servicios</h2>
+    </div>
+
+    <div class="srv-accordion" data-srv-accordion>
+      <div class="srv-accordion__item is-open">
+        <button type="button" class="srv-accordion__trigger" aria-expanded="true">
+          <span>¿En qué horario funciona el laboratorio clínico?</span>
+          <span class="material-symbols-outlined srv-accordion__chevron" aria-hidden="true">expand_more</span>
+        </button>
+        <div class="srv-accordion__panel">
+          <p>
+            La toma de muestras ambulatorias atiende de lunes a sábado de 07:00 a 19:30, y contamos con laboratorio de guardia las 24 horas para urgencias.
+          </p>
+        </div>
+      </div>
+
+      <div class="srv-accordion__item">
+        <button type="button" class="srv-accordion__trigger" aria-expanded="false">
+          <span>¿Cómo accedo a mis resultados de imagenología o análisis?</span>
+          <span class="material-symbols-outlined srv-accordion__chevron" aria-hidden="true">expand_more</span>
+        </button>
+        <div class="srv-accordion__panel" hidden>
+          <p>
+            Los informes y placas digitales se envían a tu correo electrónico registrado y también puedes retirarlos en recepción con tu documento de identidad.
+          </p>
+        </div>
+      </div>
+
+      <div class="srv-accordion__item">
+        <button type="button" class="srv-accordion__trigger" aria-expanded="false">
+          <span>¿Cómo funciona el servicio de telemedicina?</span>
+          <span class="material-symbols-outlined srv-accordion__chevron" aria-hidden="true">expand_more</span>
+        </button>
+        <div class="srv-accordion__panel" hidden>
+          <p>
+            Al solicitar tu cita seleccionas modalidad virtual y, una vez coordinado el horario con admisión, recibes el enlace seguro de videoconsulta para conectarte con el especialista.
+          </p>
+        </div>
+      </div>
+
+      <div class="srv-accordion__item">
+        <button type="button" class="srv-accordion__trigger" aria-expanded="false">
+          <span>¿Necesito orden médica para estudios de laboratorio o imagenología?</span>
+          <span class="material-symbols-outlined srv-accordion__chevron" aria-hidden="true">expand_more</span>
+        </button>
+        <div class="srv-accordion__panel" hidden>
+          <p>
+            Para exámenes de rutina o chequeos preventivos puedes consultar directamente en admisión; para tomografías, resonancias o estudios con contraste sí se requiere orden médica vigente.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. BANNER DE CONTACTO -->
+<section class="srv-cta-band" data-reveal>
+  <div class="container">
+    <div class="srv-cta-box">
+      <div>
+        <span class="srv-kicker srv-kicker--light">Orientación y presupuestos</span>
+        <h2 class="srv-title srv-title--light">Estamos preparados para atenderte</h2>
+        <p class="srv-cta-box__text">
+          Consulta disponibilidad de estudios, preparación previa o presupuestos con nuestro equipo de atención.
+        </p>
+      </div>
+      <div class="srv-cta-box__actions">
+        <a href="/pacientes-y-citas/#contacto" class="srv-btn srv-btn--primary">
+          <span>Solicitar información</span>
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+        </a>
+        <button type="button" class="srv-btn srv-btn--sky" data-srv-whatsapp="presupuestoEstudios">
+          <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+          <span>Consultar por WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import './servicios';
+</script>

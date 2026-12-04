@@ -1,0 +1,142 @@
+---
+/**
+ * Componente global de pie de página institucional (Footer).
+ * Contiene identidad NOVACARE, enlaces rápidos, especialidades, servicios y contacto.
+ */
+import './footer.css';
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__main">
+    <div class="site-footer__grid">
+      <!-- Marca e identidad -->
+      <div class="site-footer__brand-col">
+        <a href="/" class="site-footer__brand" aria-label="NOVACARE Clínica Integral">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="40" height="40" rx="12" fill="#0879C9"></rect>
+            <path d="M20 7C20 7 29 10.5 29 19.5C29 26.2 24.4 31.3 20 33C15.6 31.3 11 26.2 11 19.5C11 10.5 20 7 20 7Z" fill="#DDF2FC"></path>
+            <path d="M18.25 14H21.75V18.25H26V21.75H21.75V26H18.25V21.75H14V18.25H18.25V14Z" fill="#0879C9"></path>
+          </svg>
+          <div>
+            <p class="site-footer__brand-name">NOVACARE</p>
+            <p class="site-footer__brand-sub">Clínica Integral</p>
+          </div>
+        </a>
+        <p class="site-footer__tagline">
+          Cuidamos de ti, construimos bienestar. Atención médica especializada, diagnóstico avanzado y guardia de urgencias las 24 horas en Tarija.
+        </p>
+        <div class="site-footer__socials" aria-label="Canales institucionales">
+          <a href="/pacientes-y-citas/#contacto" class="site-footer__social-btn" aria-label="Ubicación de NOVACARE">
+            <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+          </a>
+          <a href="tel:+59146642080" class="site-footer__social-btn" aria-label="Llamar a NOVACARE">
+            <span class="material-symbols-outlined" aria-hidden="true">call</span>
+          </a>
+          <a href="mailto:contacto@novacare.bo" class="site-footer__social-btn" aria-label="Escribir correo a NOVACARE">
+            <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+          </a>
+          <button type="button" class="site-footer__social-btn" data-footer-whatsapp="contactoGeneral" aria-label="Escribir por WhatsApp a NOVACARE">
+            <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Enlaces rápidos -->
+      <div class="site-footer__col">
+        <h3 class="site-footer__heading">Enlaces rápidos</h3>
+        <ul class="site-footer__list">
+          <li><a href="/" class="site-footer__link">Inicio</a></li>
+          <li><a href="/nosotros/" class="site-footer__link">Nosotros</a></li>
+          <li><a href="/especialidades-medicas/" class="site-footer__link">Especialidades médicas</a></li>
+          <li><a href="/servicios/" class="site-footer__link">Servicios clínicos</a></li>
+          <li><a href="/equipo-medico/" class="site-footer__link">Equipo médico</a></li>
+          <li><a href="/pacientes-y-citas/" class="site-footer__link">Pacientes y citas</a></li>
+        </ul>
+      </div>
+
+      <!-- Servicios y especialidades -->
+      <div class="site-footer__col">
+        <h3 class="site-footer__heading">Servicios y áreas</h3>
+        <ul class="site-footer__list">
+          <li><a href="/servicios/#catalogo-servicios" class="site-footer__link">Laboratorio clínico</a></li>
+          <li><a href="/servicios/#catalogo-servicios" class="site-footer__link">Diagnóstico por imágenes</a></li>
+          <li><a href="/servicios/#catalogo-servicios" class="site-footer__link">Cirugía y quirófanos</a></li>
+          <li><a href="/servicios/#catalogo-servicios" class="site-footer__link">Urgencias 24 horas</a></li>
+          <li><a href="/servicios/#catalogo-servicios" class="site-footer__link">Hospitalización y UCI</a></li>
+          <li><a href="/especialidades-medicas/" class="site-footer__link">Cardiología, Pediatría y más</a></li>
+        </ul>
+      </div>
+
+      <!-- Contacto -->
+      <div class="site-footer__col">
+        <h3 class="site-footer__heading">Contacto</h3>
+        <ul class="site-footer__contact-list">
+          <li class="site-footer__contact-item">
+            <span class="material-symbols-outlined site-footer__contact-icon" aria-hidden="true">location_on</span>
+            <span>Av. Las Américas 245, Tarija, Bolivia</span>
+          </li>
+          <li class="site-footer__contact-item">
+            <span class="material-symbols-outlined site-footer__contact-icon" aria-hidden="true">call</span>
+            <a href="tel:+59146642080" class="site-footer__contact-link">+591 4 664 2080</a>
+          </li>
+          <li class="site-footer__contact-item">
+            <span class="material-symbols-outlined site-footer__contact-icon" aria-hidden="true">chat</span>
+            <button type="button" class="site-footer__whatsapp-link" data-footer-whatsapp="consultaAdmision">
+              WhatsApp: +591 729 45678
+            </button>
+          </li>
+          <li class="site-footer__contact-item">
+            <span class="material-symbols-outlined site-footer__contact-icon" aria-hidden="true">mail</span>
+            <a href="mailto:contacto@novacare.bo" class="site-footer__contact-link">contacto@novacare.bo</a>
+          </li>
+          <li class="site-footer__contact-item">
+            <span class="material-symbols-outlined site-footer__contact-icon" aria-hidden="true">schedule</span>
+            <span>Lun a Sáb: 07:00 a 20:00 · Urgencias 24h</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-footer__bottom">
+    <div class="container site-footer__bottom-inner">
+      <p>© 2026 NOVACARE Clínica Integral. Todos los derechos reservados.</p>
+      <p>Atención médica integral · Tarija, Bolivia</p>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       FRANJA INFERIOR BIZFLOW (CRÉDITO Y CONTACTO)
+       - Fondo oscuro (#000000e0) y tamaños editables en footer.css
+       - Número y mensaje de WhatsApp editables en footer.ts
+  ========================================== -->
+  <div class="site-footer__bizflow">
+    <div class="container site-footer__bizflow-inner">
+      <!-- Parte superior centrada: Logo BizFlow (archivo en /public/images/logo_bizflow.png) -->
+      <img
+        src="/images/logo_bizflow.png"
+        alt="BizFlow"
+        class="site-footer__bizflow-logo"
+        loading="lazy"
+      />
+
+      <!-- Parte inferior: Llamado a la acción con enlace a WhatsApp (configurado desde footer.ts) -->
+      <p class="site-footer__bizflow-cta">
+        ¿Quieres una web como esta?{" "}
+        <a
+          href="#contacto-bizflow"
+          class="site-footer__bizflow-link"
+          data-bizflow-whatsapp
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Contáctanos
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  import './footer';
+</script>

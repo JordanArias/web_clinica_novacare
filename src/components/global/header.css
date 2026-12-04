@@ -1,0 +1,371 @@
+/* ==========================================
+   1. CONFIGURACIÓN GENERAL DEL HEADER
+========================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(9, 45, 78, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--color-border-dark);
+  transition: background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.site-header.is-scrolled {
+  background: rgba(5, 28, 51, 0.97);
+  box-shadow: 0 10px 30px rgba(5, 28, 51, 0.28);
+}
+
+.site-header__inner {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* ==========================================
+   2. MARCA Y LOGOTIPO
+========================================== */
+
+.site-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.site-header__logo-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(8, 121, 201, 0.35);
+  transition: transform var(--transition-fast);
+}
+
+.site-header__brand:hover .site-header__logo-icon {
+  transform: scale(1.04);
+}
+
+.site-header__brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.site-header__brand-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--color-white);
+  white-space: nowrap;
+}
+
+.site-header__brand-sub {
+  font-size: 0.65rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-sky);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   3. NAVEGACIÓN ESCRITORIO
+========================================== */
+
+.site-header__nav {
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(221, 242, 252, 0.12);
+}
+
+.site-header__link {
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.86);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.site-header__link:hover {
+  color: var(--color-white);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.site-header__link.is-active {
+  background: rgba(78, 200, 255, 0.18);
+  color: var(--color-sky);
+  box-shadow: inset 0 0 0 1px rgba(78, 200, 255, 0.35);
+}
+
+/* ==========================================
+   4. ACCIONES Y BOTÓN RESERVAR
+========================================== */
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.site-header__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #0a8be6 0%, #0879c9 100%);
+  color: var(--color-white);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(8, 121, 201, 0.35);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+
+.site-header__cta:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #1699f4 0%, #0666ad 100%);
+  box-shadow: 0 10px 24px rgba(8, 121, 201, 0.45);
+}
+
+.site-header__cta-icon {
+  font-size: 0.95rem;
+}
+
+.site-header__toggle {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(221, 242, 252, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast);
+}
+
+.site-header__toggle:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* ==========================================
+   5. MENÚ MÓVIL
+========================================== */
+
+.site-header__mobile-drawer {
+  background: var(--color-navy-deep);
+  border-top: 1px solid var(--color-border-dark);
+  padding-block: 1rem 1.25rem;
+}
+
+.site-header__mobile-drawer[hidden] {
+  display: none;
+}
+
+.site-header__mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.site-header__mobile-link {
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.site-header__mobile-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.site-header__mobile-link.is-active {
+  background: rgba(78, 200, 255, 0.16);
+  color: var(--color-sky);
+}
+
+.site-header__mobile-cta {
+  margin-top: 0.65rem;
+  padding: 0.85rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-blue);
+  color: var(--color-white);
+  font-size: 0.95rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* ==========================================
+   6. RESPONSIVE
+========================================== */
+
+@media (max-width: 359px) {
+  .site-header__inner {
+    padding-inline: 0.75rem;
+    gap: 0.35rem;
+  }
+
+  .site-header__brand {
+    gap: 0.4rem;
+  }
+
+  .site-header__logo-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+
+  .site-header__brand-name {
+    font-size: 0.92rem;
+  }
+
+  .site-header__brand-sub {
+    font-size: 0.6rem;
+  }
+
+  .site-header__actions {
+    gap: 0.35rem;
+  }
+
+  .site-header__cta {
+    padding: 0.45rem 0.65rem;
+    font-size: 0.72rem;
+    gap: 0.25rem;
+  }
+
+  .site-header__cta-icon {
+    display: none;
+  }
+
+  .site-header__toggle {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (min-width: 480px) {
+  .site-header__inner {
+    gap: 0.75rem;
+  }
+
+  .site-header__brand {
+    gap: 0.65rem;
+  }
+
+  .site-header__logo-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+  }
+
+  .site-header__brand-name {
+    font-size: 1.15rem;
+  }
+
+  .site-header__brand-sub {
+    font-size: 0.72rem;
+  }
+
+  .site-header__actions {
+    gap: 0.55rem;
+  }
+
+  .site-header__cta {
+    padding: 0.58rem 0.95rem;
+    font-size: 0.84rem;
+    gap: 0.4rem;
+  }
+
+  .site-header__cta-icon {
+    font-size: 1.05rem;
+  }
+
+  .site-header__toggle {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (min-width: 640px) {
+  .site-header__inner {
+    gap: 1rem;
+  }
+
+  .site-header__brand {
+    gap: 0.75rem;
+  }
+
+  .site-header__logo-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+
+  .site-header__brand-name {
+    font-size: 1.25rem;
+  }
+
+  .site-header__brand-sub {
+    font-size: 0.75rem;
+  }
+
+  .site-header__actions {
+    gap: 0.65rem;
+  }
+
+  .site-header__cta {
+    padding: 0.68rem 1.35rem;
+    font-size: 0.9rem;
+    gap: 0.45rem;
+  }
+
+  .site-header__cta-icon {
+    font-size: 1.1rem;
+  }
+
+  .site-header__toggle {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-header__nav {
+    display: inline-flex;
+  }
+
+  .site-header__toggle,
+  .site-header__mobile-drawer {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1140px) {
+  .site-header__link {
+    padding: 0.5rem 0.95rem;
+  }
+}

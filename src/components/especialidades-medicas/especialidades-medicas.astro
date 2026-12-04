@@ -1,0 +1,374 @@
+---
+/**
+ * Módulo Especialidades Médicas – NOVACARE Clínica Integral.
+ * Incluye hero visual, buscador y filtro interactivo por categoría,
+ * catálogo de 12 especialidades, médicos disponibles y banner de cita.
+ */
+import './especialidades-medicas.css';
+---
+
+<!-- 1. HERO DE ESPECIALIDADES -->
+<section class="esp-hero">
+  <div class="esp-hero__ambient" aria-hidden="true"></div>
+  <div class="container esp-hero__grid">
+    <div class="esp-hero__content">
+      <span class="esp-kicker esp-kicker--light">Áreas de atención clínica</span>
+      <h1 class="esp-hero__title">Especialidades <span class="esp-hero__highlight">médicas</span></h1>
+      <p class="esp-hero__lead">
+        Atención especializada para cada etapa de tu vida, respaldada por médicos certificados y diagnóstico integral en un mismo lugar.
+      </p>
+      <div class="esp-hero__pills">
+        <span><span class="material-symbols-outlined" aria-hidden="true">verified</span> 12+ áreas médicas</span>
+        <span><span class="material-symbols-outlined" aria-hidden="true">stethoscope</span> 30+ especialistas</span>
+        <span><span class="material-symbols-outlined" aria-hidden="true">video_call</span> Presencial y telemedicina</span>
+      </div>
+    </div>
+
+    <div class="esp-hero__media">
+      <img
+        src="/images/consulta-paciente-cuidado.webp"
+        alt="Consulta médica especializada en NOVACARE Clínica Integral"
+        width="1100"
+        height="717"
+        fetchpriority="high"
+      />
+    </div>
+  </div>
+</section>
+
+<!-- 2. BARRA DE BÚSQUEDA Y FILTRO POR CATEGORÍA -->
+<section class="esp-controls-bar">
+  <div class="container esp-controls-bar__inner">
+    <div class="esp-search">
+      <span class="material-symbols-outlined esp-search__icon" aria-hidden="true">search</span>
+      <input
+        id="buscador-especialidades"
+        type="search"
+        placeholder="Buscar especialidad (ej. Cardiología, Pediatría...)"
+        aria-label="Buscar especialidad por nombre"
+        data-esp-search
+      />
+    </div>
+
+    <div class="esp-filters" role="group" aria-label="Filtrar especialidades por categoría">
+      <button type="button" class="esp-filter-btn is-active" data-esp-filter="todas" aria-pressed="true">Todas (12)</button>
+      <button type="button" class="esp-filter-btn" data-esp-filter="clinicas" aria-pressed="false">Clínicas</button>
+      <button type="button" class="esp-filter-btn" data-esp-filter="familia" aria-pressed="false">Mujer e infancia</button>
+      <button type="button" class="esp-filter-btn" data-esp-filter="quirurgicas" aria-pressed="false">Quirúrgicas</button>
+    </div>
+  </div>
+</section>
+
+<!-- 3. CATÁLOGO DE 12 ESPECIALIDADES MÉDICAS -->
+<section class="esp-catalog">
+  <div class="container">
+    <div class="esp-catalog__meta">
+      <p class="esp-catalog__count" data-esp-count>Mostrando 12 de 12 especialidades</p>
+    </div>
+
+    <div class="esp-grid" data-esp-grid>
+      <article class="esp-card" data-esp-card data-category="clinicas" data-name="cardiologia corazon circulatorio">
+        <div class="esp-card__top">
+          <span class="esp-card__icon esp-card__icon--rose"><span class="material-symbols-outlined" aria-hidden="true">cardiology</span></span>
+          <span class="esp-card__badge">Clínica</span>
+        </div>
+        <h2 class="esp-card__title">Cardiología</h2>
+        <p class="esp-card__desc">Cuidado del corazón y sistema circulatorio, prevención cardiovascular y ecocardiografía.</p>
+        <div class="esp-card__actions">
+          <a href="/pacientes-y-citas/?especialidad=Cardiolog%C3%ADa#reservar-cita" class="esp-card__link">
+            <span>Solicitar cita</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </a>
+          <button type="button" class="esp-card__wa" data-esp-whatsapp="cardiologia" aria-label="Consultar Cardiología por WhatsApp">
+            <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="esp-card" data-esp-card data-category="familia" data-name="pediatria ninos infancia vacunacion">
+        <div class="esp-card__top">
+          <span class="esp-card__icon esp-card__icon--teal"><span class="material-symbols-outlined" aria-hidden="true">child_care</span></span>
+          <span class="esp-card__badge">Mujer e infancia</span>
+        </div>
+        <h2 class="esp-card__title">Pediatría</h2>
+        <p class="esp-card__desc">Atención integral para niños, control del desarrollo y vacunación oportuna.</p>
+        <div class="esp-card__actions">
+          <a href="/pacientes-y-citas/?especialidad=Pediatr%C3%ADa#reservar-cita" class="esp-card__link">
+            <span>Solicitar cita</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </a>
+          <button type="button" class="esp-card__wa" data-esp-whatsapp="pediatria" aria-label="Consultar Pediatría por WhatsApp">
+            <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="esp-card" data-esp-card data-category="clinicas" data-name="neurologia sistema nervioso cefaleas">
+        <div class="esp-card__top">
+          <span class="esp-card__icon esp-card__icon--blue"><span class="material-symbols-outlined" aria-hidden="true">neurology</span></span>
+          <span class="esp-card__badge">Clínica</span>
+        </div>
+        <h2 class="esp-card__title">Neurología</h2>
+        <p class="esp-card__desc">Diagnóstico del sistema nervioso central y periférico, manejo de cefaleas y sueño.</p>
+        <div class="esp-card__actions">
+          <a href="/pacientes-y-citas/?especialidad=Neurolog%C3%ADa#reservar-cita" class="esp-card__link">
+            <span>Solicitar cita</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </a>
+          <button type="button" class="esp-card__wa" data-esp-whatsapp="neurologia" aria-label="Consultar Neurología por WhatsApp">
+            <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="esp-card" data-esp-card data-category="familia" data-name="ginecologia mujer obstetricia prenatal">
+        <div class="esp-card__top">
+          <span class="esp-card__icon esp-card__icon--violet"><span class="material-symbols-outlined" aria-hidden="true">pregnant_woman</span></span>
+          <span class="esp-card__badge">Mujer e infancia</span>
+        </div>
+        <h2 class="esp-card__title">Ginecología</h2>
+        <p class="esp-card__desc">Salud integral de la mujer en prevención, control ginecológico y obstetricia.</p>
+        <div class="esp-card__actions">
+          <a href="/pacientes-y-citas/?especialidad=Ginecolog%C3%ADa#reservar-cita" class="esp-card__link">
+            <span>Solicitar cita</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </a>
+          <button type="button" class="esp-card__wa" data-esp-whatsapp="ginecologia" aria-label="Consultar Ginecología por WhatsApp">
+            <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="esp-card" data-esp-card data-category="quirurgicas" data-name="traumatologia huesos articulaciones columna ortopedia">
+        <div class="esp-card__top">
+          <span class="esp-card__icon esp-card__icon--cyan"><span class="material-symbols-outlined" aria-hidden="true">orthopedics</span></span>
+          <span class="esp-card__badge">Quirúrgica</span>
+        </div>
+        <h2 class="esp-card__title">Traumatología</h2>
+        <p class="esp-card__desc">Lesiones y enfermedades musculoesqueléticas, columna, articulaciones y medicina deportiva.</p>
+        <div class="esp-card__actions">
+          <a href="/pacientes-y-citas/?especialidad=Traumatolog%C3%ADa#reservar-cita" class="esp-card__link">
+            <span>Solicitar cita</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </a>
+          <button type="button" class="esp-card__wa" data-esp-whatsapp="traumatologia" aria-label="Consultar Traumatología por WhatsApp">
+            <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="esp-card" data-esp-card data-category="clinicas" data-name="dermatologia piel cabello unas">
+        <div class="esp-card__top">
+          <span class="esp-card__icon esp-card__icon--amber"><span class="material-symbols-outlined" aria-hidden="true">dermatology</span></span>
+          <span class="esp-card__badge">Clínica</span>
+        </div>
+        <h2 class="esp-card__title">Dermatología</h2>
+        <p class="esp-card__desc">Cuidado y tratamiento médico especializado de la piel, cabello y uñas.</p>
+        <div class="esp-card__actions">
+          <a href="/pacientes-y-citas/?especialidad=Dermatolog%C3%ADa#reservar-cita" class="esp-card__link">
+            <span>Solicitar cita</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </a>
+          <button type="button" class="esp-card__wa" data-esp-whatsapp="dermatologia" aria-label="Consultar Dermatología por WhatsApp">
+            <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="esp-card" data-esp-card data-category="clinicas" data-name="oncologia cancer tumores multidisciplinario">
+        <div class="esp-card__top">
+          <span class="esp-card__icon esp-card__icon--violet"><span class="material-symbols-outlined" aria-hidden="true">oncology</span></span>
+          <span class="esp-card__badge">Clínica</span>
+        </div>
+        <h2 class="esp-card__title">Oncología</h2>
+        <p class="esp-card__desc">Diagnóstico oportuno y tratamiento multidisciplinario del cáncer con acompañamiento integral.</p>
+        <div class="esp-card__actions">
+          <a href="/pacientes-y-citas/?especialidad=Oncolog%C3%ADa#reservar-cita" class="esp-card__link">
+            <span>Solicitar cita</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </a>
+          <button type="button" class="esp-card__wa" data-esp-whatsapp="oncologia" aria-label="Consultar Oncología por WhatsApp">
+            <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="esp-card" data-esp-card data-category="clinicas" data-name="medicina interna adulto cronicas preventiva">
+        <div class="esp-card__top">
+          <span class="esp-card__icon esp-card__icon--blue"><span class="material-symbols-outlined" aria-hidden="true">stethoscope</span></span>
+          <span class="esp-card__badge">Clínica</span>
+        </div>
+        <h2 class="esp-card__title">Medicina interna</h2>
+        <p class="esp-card__desc">Atención integral del adulto, chequeos preventivos y manejo de enfermedades crónicas.</p>
+        <div class="esp-card__actions">
+          <a href="/pacientes-y-citas/?especialidad=Medicina%20interna#reservar-cita" class="esp-card__link">
+            <span>Solicitar cita</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </a>
+          <button type="button" class="esp-card__wa" data-esp-whatsapp="medicinaInterna" aria-label="Consultar Medicina interna por WhatsApp">
+            <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="esp-card" data-esp-card data-category="quirurgicas" data-name="oftalmologia ojos vision visual microcirugia">
+        <div class="esp-card__top">
+          <span class="esp-card__icon esp-card__icon--cyan"><span class="material-symbols-outlined" aria-hidden="true">ophthalmology</span></span>
+          <span class="esp-card__badge">Quirúrgica</span>
+        </div>
+        <h2 class="esp-card__title">Oftalmología</h2>
+        <p class="esp-card__desc">Cuidado de la salud visual, exámenes oculares completos, glaucoma y microcirugía.</p>
+        <div class="esp-card__actions">
+          <a href="/pacientes-y-citas/?especialidad=Oftalmolog%C3%ADa#reservar-cita" class="esp-card__link">
+            <span>Solicitar cita</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </a>
+          <button type="button" class="esp-card__wa" data-esp-whatsapp="oftalmologia" aria-label="Consultar Oftalmología por WhatsApp">
+            <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="esp-card" data-esp-card data-category="quirurgicas" data-name="urologia sistema urinario renal prostata">
+        <div class="esp-card__top">
+          <span class="esp-card__icon esp-card__icon--blue"><span class="material-symbols-outlined" aria-hidden="true">urology</span></span>
+          <span class="esp-card__badge">Quirúrgica</span>
+        </div>
+        <h2 class="esp-card__title">Urología</h2>
+        <p class="esp-card__desc">Atención del sistema urinario, prevención renal y salud urológica masculina.</p>
+        <div class="esp-card__actions">
+          <a href="/pacientes-y-citas/?especialidad=Urolog%C3%ADa#reservar-cita" class="esp-card__link">
+            <span>Solicitar cita</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </a>
+          <button type="button" class="esp-card__wa" data-esp-whatsapp="urologia" aria-label="Consultar Urología por WhatsApp">
+            <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="esp-card" data-esp-card data-category="clinicas" data-name="endocrinologia hormonas tiroides diabetes metabolismo">
+        <div class="esp-card__top">
+          <span class="esp-card__icon esp-card__icon--teal"><span class="material-symbols-outlined" aria-hidden="true">endocrinology</span></span>
+          <span class="esp-card__badge">Clínica</span>
+        </div>
+        <h2 class="esp-card__title">Endocrinología</h2>
+        <p class="esp-card__desc">Trastornos hormonales, tiroides, diabetes y control de salud metabólica.</p>
+        <div class="esp-card__actions">
+          <a href="/pacientes-y-citas/?especialidad=Endocrinolog%C3%ADa#reservar-cita" class="esp-card__link">
+            <span>Solicitar cita</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </a>
+          <button type="button" class="esp-card__wa" data-esp-whatsapp="endocrinologia" aria-label="Consultar Endocrinología por WhatsApp">
+            <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="esp-card" data-esp-card data-category="clinicas" data-name="gastroenterologia digestivas hepatologia endoscopia">
+        <div class="esp-card__top">
+          <span class="esp-card__icon esp-card__icon--amber"><span class="material-symbols-outlined" aria-hidden="true">gastroenterology</span></span>
+          <span class="esp-card__badge">Clínica</span>
+        </div>
+        <h2 class="esp-card__title">Gastroenterología</h2>
+        <p class="esp-card__desc">Enfermedades digestivas, hepatología y procedimientos de endoscopía diagnóstica.</p>
+        <div class="esp-card__actions">
+          <a href="/pacientes-y-citas/?especialidad=Gastroenterolog%C3%ADa#reservar-cita" class="esp-card__link">
+            <span>Solicitar cita</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </a>
+          <button type="button" class="esp-card__wa" data-esp-whatsapp="gastroenterologia" aria-label="Consultar Gastroenterología por WhatsApp">
+            <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+          </button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Estado vacío si no hay resultados -->
+    <div class="esp-empty" data-esp-empty hidden>
+      <span class="material-symbols-outlined esp-empty__icon" aria-hidden="true">search_off</span>
+      <h3>No encontramos especialidades con ese criterio</h3>
+      <p>Prueba con otro término o restablece los filtros para ver todas las áreas médicas.</p>
+      <button type="button" class="esp-btn esp-btn--navy" data-esp-reset>Ver todas las especialidades</button>
+    </div>
+  </div>
+</section>
+
+<!-- 4. MÉDICOS DISPONIBLES POR ESPECIALIDAD -->
+<section class="esp-doctors" data-reveal>
+  <div class="container">
+    <div class="esp-section-header">
+      <div>
+        <span class="esp-kicker">Especialistas disponibles</span>
+        <h2 class="esp-title">Médicos por especialidad</h2>
+      </div>
+      <a href="/equipo-medico/" class="esp-btn esp-btn--navy">
+        <span>Ver directorio completo</span>
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+
+    <div class="esp-doctors__grid">
+      <a href="/equipo-medico/" class="esp-doctor-mini">
+        <img src="/images/medico-valeria-mendoza.webp" alt="Dra. Valeria Mendoza" width="640" height="960" loading="lazy" />
+        <div>
+          <h3>Dra. Valeria Mendoza</h3>
+          <p>Cardiología</p>
+        </div>
+      </a>
+
+      <a href="/equipo-medico/" class="esp-doctor-mini">
+        <img src="/images/medico-daniela-suarez.webp" alt="Dra. Daniela Suárez" width="640" height="988" loading="lazy" />
+        <div>
+          <h3>Dra. Daniela Suárez</h3>
+          <p>Ginecología</p>
+        </div>
+      </a>
+
+      <a href="/equipo-medico/" class="esp-doctor-mini">
+        <img src="/images/medico-mauricio-herrera.webp" alt="Dr. Mauricio Herrera" width="640" height="960" loading="lazy" />
+        <div>
+          <h3>Dr. Mauricio Herrera</h3>
+          <p>Medicina interna</p>
+        </div>
+      </a>
+
+      <a href="/equipo-medico/" class="esp-doctor-mini">
+        <img src="/images/medico-nicolas-mendez.webp" alt="Dr. Nicolás Méndez" width="640" height="360" loading="lazy" />
+        <div>
+          <h3>Dr. Nicolás Méndez</h3>
+          <p>Oftalmología</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 5. BANNER FINAL -->
+<section class="esp-cta-band" data-reveal>
+  <div class="container">
+    <div class="esp-cta-box">
+      <div>
+        <span class="esp-kicker esp-kicker--light">Orientación personalizada</span>
+        <h2 class="esp-title esp-title--light">Encuentra al especialista que necesitas</h2>
+        <p class="esp-cta-box__text">
+          Agenda tu consulta con el área médica indicada para ti o tu familia, o recibe orientación rápida por WhatsApp.
+        </p>
+      </div>
+      <div class="esp-cta-box__actions">
+        <a href="/pacientes-y-citas/#reservar-cita" class="esp-btn esp-btn--primary">
+          <span>Reservar cita</span>
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+        </a>
+        <button type="button" class="esp-btn esp-btn--sky" data-esp-whatsapp="orientacionEspecialidad">
+          <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+          <span>Pedir orientación</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import './especialidades-medicas';
+</script>

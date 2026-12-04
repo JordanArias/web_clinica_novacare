@@ -1,0 +1,248 @@
+/* ==========================================
+   1. ESTRUCTURA DEL FOOTER
+========================================== */
+
+.site-footer {
+  background: linear-gradient(180deg, var(--color-navy) 0%, var(--color-navy-deep) 100%);
+  color: var(--color-white);
+  border-top: 1px solid var(--color-border-dark);
+}
+
+.site-footer__main {
+  padding-block: 3.75rem 3rem;
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+/* ==========================================
+   2. COLUMNA DE MARCA
+========================================== */
+
+.site-footer__brand-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.site-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: fit-content;
+}
+
+.site-footer__brand-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--color-white);
+}
+
+.site-footer__brand-sub {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--color-sky);
+}
+
+.site-footer__tagline {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: rgba(221, 242, 252, 0.76);
+  max-width: 34ch;
+}
+
+.site-footer__socials {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-top: 0.25rem;
+}
+
+.site-footer__social-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(221, 242, 252, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-sky);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.site-footer__social-btn:hover {
+  background: var(--color-blue);
+  color: var(--color-white);
+  border-color: var(--color-blue);
+  transform: translateY(-2px);
+}
+
+/* ==========================================
+   3. COLUMNAS DE ENLACES Y CONTACTO
+========================================== */
+
+.site-footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.site-footer__heading {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-white);
+  letter-spacing: 0.01em;
+}
+
+.site-footer__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.site-footer__link {
+  font-size: 0.92rem;
+  color: rgba(221, 242, 252, 0.76);
+  transition: color var(--transition-fast), transform var(--transition-fast);
+  display: inline-block;
+}
+
+.site-footer__link:hover {
+  color: var(--color-cyan-accent);
+  transform: translateX(3px);
+}
+
+.site-footer__contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.site-footer__contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  color: rgba(221, 242, 252, 0.8);
+}
+
+.site-footer__contact-icon {
+  color: var(--color-cyan-accent);
+  font-size: 1.15rem;
+  margin-top: 2px;
+}
+
+.site-footer__contact-link,
+.site-footer__whatsapp-link {
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  color: rgba(221, 242, 252, 0.85);
+  transition: color var(--transition-fast);
+}
+
+.site-footer__contact-link:hover,
+.site-footer__whatsapp-link:hover {
+  color: var(--color-cyan-accent);
+  text-decoration: underline;
+}
+
+/* ==========================================
+   4. BARRA INFERIOR
+========================================== */
+
+.site-footer__bottom {
+  border-top: 1px solid var(--color-border-dark);
+  padding-block: 1.35rem;
+}
+
+.site-footer__bottom-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  color: rgba(221, 242, 252, 0.65);
+}
+
+/* ==========================================
+   5. FRANJA INFERIOR BIZFLOW (EDITABLE)
+========================================== */
+
+/* Contenedor con fondo medio negro (#000000e0) al final del footer */
+.site-footer__bizflow {
+  background-color: #000000e0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-block: 1.5rem;
+}
+
+/* Distribución vertical centrada: logo arriba y texto + enlace abajo */
+.site-footer__bizflow-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+/* Tamaño del logo BizFlow (ajustar height para hacerlo más grande o pequeño) */
+.site-footer__bizflow-logo {
+  display: block;
+  height: 36px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+}
+
+/* Texto del llamado a la acción */
+.site-footer__bizflow-cta {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Enlace "Contáctanos" hacia WhatsApp */
+.site-footer__bizflow-link {
+  color: #7cc4ff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition-fast);
+}
+
+.site-footer__bizflow-link:hover {
+  color: #b894ff;
+}
+
+/* ==========================================
+   6. RESPONSIVE
+========================================== */
+
+@media (min-width: 640px) {
+  .site-footer__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .site-footer__bottom-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-footer__grid {
+    grid-template-columns: 1.35fr 0.85fr 1fr 1.2fr;
+    gap: 2.75rem;
+  }
+}

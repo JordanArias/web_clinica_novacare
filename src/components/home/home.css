@@ -1,0 +1,1558 @@
+/* ==========================================
+   1. ELEMENTOS REUTILIZABLES DEL MÓDULO HOME
+========================================== */
+
+.home-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-blue);
+  margin-bottom: 0.65rem;
+}
+
+.home-kicker--light {
+  color: var(--color-cyan-accent);
+}
+
+.home-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-navy);
+}
+
+.home-title--light {
+  color: var(--color-white);
+}
+
+.home-text {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.home-section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 2.25rem;
+}
+
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-size: 0.94rem;
+  font-weight: 600;
+  transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.home-btn:hover {
+  transform: translateY(-2px);
+}
+
+.home-btn--primary {
+  background: linear-gradient(135deg, #0b8ce8 0%, var(--color-blue) 100%);
+  color: var(--color-white);
+  box-shadow: 0 12px 26px rgba(8, 121, 201, 0.34);
+}
+
+.home-btn--primary:hover {
+  background: linear-gradient(135deg, #1698f5 0%, var(--color-blue-hover) 100%);
+}
+
+.home-btn--navy {
+  background: var(--color-navy);
+  color: var(--color-white);
+  padding-right: 0.55rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.home-btn--navy:hover {
+  background: var(--color-blue);
+}
+
+.home-btn--sky {
+  background: var(--color-sky);
+  color: var(--color-navy);
+}
+
+.home-btn--sky:hover {
+  background: var(--color-white);
+}
+
+.home-btn--outline-light {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(221, 242, 252, 0.4);
+  color: var(--color-white);
+}
+
+.home-btn--outline-light:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--color-sky);
+}
+
+.home-btn--outline-navy {
+  background: var(--color-white);
+  border-color: var(--color-border);
+  color: var(--color-navy);
+}
+
+.home-btn--outline-navy:hover {
+  background: var(--color-sky-soft);
+  border-color: var(--color-blue);
+}
+
+.home-btn__circle-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+}
+
+/* ==========================================
+   2. HERO PRINCIPAL
+========================================== */
+
+.home-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #051c33;
+  color: var(--color-white);
+  overflow: hidden;
+  padding-top: 3rem;
+}
+
+.home-hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% 18%;
+  pointer-events: none;
+}
+
+.home-hero__ambient {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 28, 51, 0.84) 0%,
+      rgba(7, 36, 65, 0.72) 52%,
+      rgba(5, 28, 51, 0.82) 100%
+    ),
+    radial-gradient(circle at 18% 25%, rgba(78, 200, 255, 0.16) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+.home-hero__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: center;
+  padding-bottom: 2.75rem;
+}
+
+.home-hero__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  max-width: 580px;
+}
+
+.home-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: fit-content;
+  padding: 0.42rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: rgba(5, 28, 51, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(78, 200, 255, 0.35);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-sky);
+}
+
+.home-hero__eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-cyan-accent);
+  box-shadow: 0 0 12px var(--color-cyan-accent);
+}
+
+.home-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 5.2vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--color-white);
+  text-shadow: 0 2px 18px rgba(3, 16, 30, 0.35);
+}
+
+.home-hero__highlight {
+  color: var(--color-cyan-accent);
+}
+
+.home-hero__lead {
+  font-size: 1.06rem;
+  line-height: 1.65;
+  color: rgba(235, 247, 255, 0.92);
+  max-width: 52ch;
+}
+
+.home-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding-top: 0.4rem;
+}
+
+.home-hero__aside {
+  display: flex;
+  align-items: flex-end;
+}
+
+.home-hero__floating-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: rgba(9, 45, 78, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(221, 242, 252, 0.24);
+  box-shadow: 0 16px 36px rgba(3, 16, 30, 0.3);
+}
+
+.home-hero__floating-badge strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--color-white);
+}
+
+.home-hero__floating-badge span {
+  font-size: 0.8rem;
+  color: var(--color-sky);
+}
+
+.home-hero__floating-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #25b4ff, var(--color-blue));
+  color: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Barra de indicadores de confianza */
+.home-hero__stats-bar {
+  position: relative;
+  z-index: 1;
+  background: rgba(5, 28, 51, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(221, 242, 252, 0.16);
+  padding-block: 1.5rem;
+}
+
+.home-hero__stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 0.65rem;
+}
+
+.home-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.home-stat > div {
+  min-width: 0;
+}
+
+.home-stat__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background: rgba(78, 200, 255, 0.14);
+  border: 1px solid rgba(78, 200, 255, 0.34);
+  color: var(--color-cyan-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.home-stat__value {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 4.4vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-white);
+}
+
+.home-stat__label {
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: rgba(221, 242, 252, 0.78);
+  overflow-wrap: break-word;
+}
+
+/* ==========================================
+   3. ESPECIALIDADES DESTACADAS
+========================================== */
+
+.home-departments {
+  background: linear-gradient(180deg, var(--color-sky-soft) 0%, var(--color-gray-light) 100%);
+  padding-block: 4.5rem;
+}
+
+.home-departments__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.home-departments__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.home-departments__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.home-dept-card {
+  background: var(--color-white);
+  border: 1px solid rgba(216, 229, 240, 0.9);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.home-dept-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(8, 121, 201, 0.35);
+}
+
+.home-dept-card__icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.home-dept-card__icon--rose {
+  background: #feecef;
+  color: #c92a54;
+}
+
+.home-dept-card__icon--teal {
+  background: #e2f7f4;
+  color: #0e8a7e;
+}
+
+.home-dept-card__icon--blue {
+  background: #e5f2ff;
+  color: var(--color-blue);
+}
+
+.home-dept-card__icon--violet {
+  background: #f1e9fe;
+  color: #7039c7;
+}
+
+.home-dept-card__icon--cyan {
+  background: #dff6ff;
+  color: #027db0;
+}
+
+.home-dept-card__icon--amber {
+  background: #fff3e0;
+  color: #c26a0a;
+}
+
+.home-dept-card__title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.home-dept-card__desc {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+/* ==========================================
+   4. ATENCIÓN CENTRADA EN EL PACIENTE
+========================================== */
+
+.home-priority__split {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: var(--color-navy);
+}
+
+.home-priority__media {
+  position: relative;
+  min-height: 290px;
+}
+
+.home-priority__media img {
+  width: 100%;
+  height: 100%;
+  min-height: 290px;
+  object-fit: cover;
+}
+
+.home-priority__panel {
+  background: linear-gradient(135deg, var(--color-navy) 0%, #0b3c69 100%);
+  color: var(--color-white);
+  padding: 3rem 1.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.home-priority__panel-inner {
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.15rem;
+}
+
+.home-priority__text {
+  font-size: 1rem;
+  line-height: 1.68;
+  color: rgba(221, 242, 252, 0.85);
+}
+
+.home-priority__checklist {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  width: 100%;
+  margin-block: 0.35rem;
+}
+
+.home-priority__checklist li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.94rem;
+  color: var(--color-white);
+}
+
+.home-priority__checklist .material-symbols-outlined {
+  color: var(--color-cyan-accent);
+  font-size: 1.25rem;
+}
+
+.home-priority__strip {
+  background: var(--color-sky);
+  border-bottom: 1px solid var(--color-border);
+  padding-block: 1.35rem;
+}
+
+.home-priority__strip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 0.65rem;
+}
+
+.home-strip-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-navy);
+  overflow-wrap: break-word;
+}
+
+.home-strip-item__icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   5. SERVICIOS CLÍNICOS DESTACADOS
+========================================== */
+
+.home-services {
+  background: var(--color-white);
+  padding-block: 4.5rem;
+}
+
+.home-services__banner {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: linear-gradient(125deg, var(--color-navy-deep) 0%, var(--color-navy) 58%, #0e4a7f 100%);
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 2rem;
+}
+
+.home-services__banner-copy {
+  padding: 2.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.home-services__banner-text {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: rgba(221, 242, 252, 0.84);
+  max-width: 50ch;
+}
+
+.home-services__banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.4rem;
+}
+
+.home-services__banner-photo img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.home-services__cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+.home-service-card {
+  background: var(--color-gray-light);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: transform var(--transition-base), background-color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.home-service-card:hover {
+  transform: translateY(-4px);
+  background: var(--color-white);
+  border-color: var(--color-blue);
+  box-shadow: var(--shadow-md);
+}
+
+.home-service-card__icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--color-white);
+  color: var(--color-blue);
+  border: 1px solid var(--color-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.home-service-card__title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.home-service-card__desc {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  flex: 1;
+}
+
+.home-service-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--color-blue);
+}
+
+/* ==========================================
+   6. TECNOLOGÍA AVANZADA Y VENTAJAS
+========================================== */
+
+.home-tech {
+  background: linear-gradient(180deg, var(--color-gray-light) 0%, var(--color-sky-soft) 100%);
+  padding-block: 4.5rem;
+}
+
+.home-tech__showcase {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: center;
+  margin-bottom: 4rem;
+}
+
+.home-tech__photo-wrap {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.home-tech__photo-wrap img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.home-tech__card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 2rem 1.5rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.home-tech__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 0.35rem;
+}
+
+.home-tech__list li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--color-navy);
+}
+
+.home-tech__list .material-symbols-outlined {
+  color: var(--color-blue);
+  font-size: 1.25rem;
+}
+
+.home-why {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.home-why__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.home-why__badges {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  padding-top: 0.75rem;
+}
+
+.home-why__badge {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.home-why__badge strong {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  color: var(--color-navy);
+}
+
+.home-why__badge-circle {
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-pill);
+  color: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.home-why__badge-circle--blue {
+  background: linear-gradient(135deg, #279cf5, var(--color-blue));
+}
+
+.home-why__badge-circle--teal {
+  background: linear-gradient(135deg, #1fc5b6, #0d8e87);
+}
+
+.home-why__badge-circle--indigo {
+  background: linear-gradient(135deg, #5e6ef7, #3547d6);
+}
+
+.home-why__badge-circle--navy {
+  background: linear-gradient(135deg, #1b5a96, var(--color-navy));
+}
+
+.home-why__visual {
+  border-radius: 140px 28px 28px 140px;
+  overflow: hidden;
+  border: 6px solid var(--color-white);
+  box-shadow: var(--shadow-lg);
+}
+
+.home-why__visual img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+
+/* ==========================================
+   7. MÉDICOS DESTACADOS
+========================================== */
+
+.home-doctors {
+  background: var(--color-white);
+  padding-block: 4.5rem;
+}
+
+.home-doctors__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.home-doctor-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.home-doctor-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.home-doctor-card__photo-wrap {
+  background: linear-gradient(180deg, #e8f3fc 0%, #f4f8fc 100%);
+  height: 270px;
+  overflow: hidden;
+}
+
+.home-doctor-card__photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 420ms ease;
+}
+
+.home-doctor-card:hover .home-doctor-card__photo-wrap img {
+  transform: scale(1.04);
+}
+
+.home-doctor-card__body {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.home-doctor-card__name {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.home-doctor-card__specialty {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-blue);
+  margin-bottom: 0.85rem;
+}
+
+.home-doctor-card__cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: var(--color-gray-light);
+  color: var(--color-navy);
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.home-doctor-card__cta:hover {
+  background: var(--color-blue);
+  border-color: var(--color-blue);
+  color: var(--color-white);
+}
+
+/* ==========================================
+   8. TESTIMONIOS (CARRUSEL)
+========================================== */
+
+.home-testimonials {
+  background: linear-gradient(180deg, var(--color-sky-soft) 0%, var(--color-gray-light) 100%);
+  padding-block: 4.5rem;
+}
+
+.home-testimonials__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.home-testimonials__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.home-testimonials__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-top: 0.5rem;
+}
+
+.home-circle-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+  color: var(--color-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.home-circle-btn:hover {
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+.home-testimonials__dots {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-left: 0.5rem;
+}
+
+.home-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: #bdd3e6;
+  transition: width var(--transition-fast), background-color var(--transition-fast);
+}
+
+.home-dot.is-active {
+  width: 28px;
+  background: var(--color-blue);
+}
+
+.home-testimonial-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.home-testimonial-card[hidden] {
+  display: none;
+}
+
+.home-testimonial-card__avatar {
+  width: 82px;
+  height: 82px;
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+  border: 4px solid var(--color-sky);
+  flex-shrink: 0;
+}
+
+.home-testimonial-card__stars {
+  display: flex;
+  gap: 0.2rem;
+  color: #f59e0b;
+  margin-bottom: 0.75rem;
+}
+
+.home-testimonial-card__quote {
+  font-size: 1.06rem;
+  line-height: 1.65;
+  color: var(--color-navy);
+  margin: 0 0 1rem;
+}
+
+.home-testimonial-card__author {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.home-testimonial-card__role {
+  font-size: 0.85rem;
+  color: var(--color-blue);
+  font-weight: 600;
+}
+
+/* ==========================================
+   9. BANNER DE SOLICITUD RÁPIDA DE CITA
+========================================== */
+
+.home-booking-banner {
+  background: var(--color-white);
+  padding-block: 4rem;
+}
+
+.home-booking-banner__box {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--color-navy);
+  box-shadow: var(--shadow-lg);
+}
+
+.home-booking-banner__bg {
+  position: absolute;
+  inset: 0;
+}
+
+.home-booking-banner__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.26;
+}
+
+.home-booking-banner__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding: 2rem 1.5rem;
+  background: linear-gradient(120deg, rgba(5, 28, 51, 0.9) 0%, rgba(9, 45, 78, 0.82) 100%);
+  align-items: center;
+}
+
+.home-booking-banner__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.home-booking-banner__text {
+  font-size: 0.98rem;
+  color: rgba(221, 242, 252, 0.86);
+  max-width: 46ch;
+}
+
+.home-quick-form {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.home-quick-form__title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--color-navy);
+}
+
+.home-quick-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.home-quick-form__field span {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.home-quick-form__field input,
+.home-quick-form__field select {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-gray-light);
+  color: var(--color-navy);
+  font-size: 0.92rem;
+}
+
+.home-quick-form__field input:focus,
+.home-quick-form__field select:focus {
+  border-color: var(--color-blue);
+  background: var(--color-white);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(8, 121, 201, 0.16);
+}
+
+.home-quick-form__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+.home-quick-form__submit {
+  margin-top: 0.25rem;
+  width: 100%;
+  padding: 0.9rem 1.25rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #0b8ce8 0%, var(--color-blue) 100%);
+  color: var(--color-white);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: transform var(--transition-fast), background var(--transition-fast);
+}
+
+.home-quick-form__submit:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #1698f5 0%, var(--color-blue-hover) 100%);
+}
+
+/* ==========================================
+   10. ARTÍCULOS DE SALUD
+========================================== */
+
+.home-articles {
+  background: var(--color-gray-light);
+  padding-block: 4.5rem;
+}
+
+.home-articles__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.home-article-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.home-article-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.home-article-card__img-wrap {
+  height: 205px;
+  overflow: hidden;
+}
+
+.home-article-card__img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms ease;
+}
+
+.home-article-card:hover .home-article-card__img-wrap img {
+  transform: scale(1.04);
+}
+
+.home-article-card__body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.home-article-card__tag {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-sky);
+  color: var(--color-navy);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.home-article-card__title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  line-height: 1.3;
+}
+
+.home-article-card__excerpt {
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+  flex: 1;
+}
+
+.home-article-card__btn {
+  margin-top: 0.25rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-blue);
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: color var(--transition-fast);
+}
+
+.home-article-card__btn:hover {
+  color: var(--color-navy);
+}
+
+/* ==========================================
+   11. SHOWCASE ARQUITECTÓNICO
+========================================== */
+
+.home-architecture {
+  position: relative;
+  overflow: hidden;
+  color: var(--color-white);
+  padding-block: 4.5rem;
+}
+
+.home-architecture__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-architecture__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, rgba(5, 28, 51, 0.94) 0%, rgba(9, 45, 78, 0.82) 55%, rgba(9, 45, 78, 0.56) 100%);
+}
+
+.home-architecture__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.home-architecture__copy {
+  max-width: 580px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.home-architecture__text {
+  font-size: 1rem;
+  color: rgba(221, 242, 252, 0.88);
+}
+
+.home-architecture__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(221, 242, 252, 0.2);
+}
+
+.home-architecture__metrics strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 800;
+  color: var(--color-cyan-accent);
+}
+
+.home-architecture__metrics span {
+  font-size: 0.86rem;
+  color: rgba(221, 242, 252, 0.85);
+}
+
+/* ==========================================
+   12. MODAL DE ARTÍCULO
+========================================== */
+
+.home-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.home-modal[hidden] {
+  display: none;
+}
+
+.home-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 28, 51, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.home-modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 580px;
+  background: var(--color-white);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.home-modal__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: var(--color-gray-light);
+  color: var(--color-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-modal__title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  padding-right: 2rem;
+}
+
+.home-modal__text {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
+.home-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+/* ==========================================
+   13. RESPONSIVE (MOBILE FIRST)
+========================================== */
+
+@media (max-width: 359px) {
+  .home-stat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+
+  .home-priority__strip-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 480px) {
+  .home-hero__stats-grid {
+    gap: 1.25rem;
+  }
+
+  .home-stat {
+    gap: 0.85rem;
+  }
+
+  .home-stat__icon {
+    width: 46px;
+    height: 46px;
+    font-size: inherit;
+  }
+
+  .home-stat__label {
+    font-size: 0.82rem;
+  }
+
+  .home-priority__strip-grid {
+    gap: 1rem;
+  }
+
+  .home-strip-item {
+    gap: 0.7rem;
+    font-size: 0.92rem;
+  }
+
+  .home-strip-item__icon {
+    width: 38px;
+    height: 38px;
+    font-size: inherit;
+  }
+}
+
+@media (min-width: 640px) {
+  .home-departments__grid,
+  .home-services__cards,
+  .home-doctors__grid,
+  .home-priority__checklist,
+  .home-quick-form__row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .home-testimonial-card {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (min-width: 768px) {
+  .home-section-header {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .home-hero__stats-grid,
+  .home-priority__strip-grid,
+  .home-why__badges {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .home-articles__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .home-booking-banner__grid {
+    padding: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-hero {
+    min-height: 640px;
+    padding-top: 4.5rem;
+  }
+
+  .home-hero__bg {
+    object-position: center 18%;
+  }
+
+  .home-hero__ambient {
+    background:
+      linear-gradient(
+        95deg,
+        rgba(5, 28, 51, 0.92) 0%,
+        rgba(7, 36, 65, 0.8) 38%,
+        rgba(9, 45, 78, 0.32) 64%,
+        rgba(9, 45, 78, 0.1) 100%
+      ),
+      radial-gradient(circle at 15% 25%, rgba(78, 200, 255, 0.16) 0%, transparent 45%);
+  }
+
+  .home-hero__grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 3rem;
+    align-items: end;
+    padding-bottom: 4.25rem;
+  }
+
+  .home-hero__aside {
+    justify-content: flex-end;
+  }
+
+  .home-departments__layout {
+    grid-template-columns: 0.85fr 1.65fr;
+    gap: 3rem;
+  }
+
+  .home-departments__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .home-priority__split {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .home-priority__panel {
+    padding: 4.5rem 4rem;
+  }
+
+  .home-services__banner {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: stretch;
+  }
+
+  .home-services__banner-copy {
+    padding: 3.25rem;
+  }
+
+  .home-services__banner-photo img {
+    height: 100%;
+    min-height: 340px;
+  }
+
+  .home-services__cards {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .home-tech__showcase {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 2.5rem;
+  }
+
+  .home-tech__photo-wrap img {
+    height: 400px;
+  }
+
+  .home-tech__card {
+    padding: 2.5rem;
+  }
+
+  .home-why {
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 3rem;
+  }
+
+  .home-why__visual img {
+    height: 310px;
+  }
+
+  .home-doctors__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .home-testimonials__layout {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 3rem;
+  }
+
+  .home-booking-banner__grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 3rem;
+    padding: 3.5rem;
+  }
+}

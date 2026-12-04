@@ -1,0 +1,411 @@
+---
+/**
+ * Módulo Pacientes y Citas – NOVACARE Clínica Integral.
+ * Incluye formulario validado de solicitud de citas con preparación para WhatsApp,
+ * panel de urgencias 24h, guía para pacientes, acordeón de preguntas frecuentes y ubicación.
+ */
+import './pacientes-y-citas.css';
+---
+
+<!-- 1. HERO DEL PORTAL DEL PACIENTE -->
+<section class="pac-hero">
+  <div class="pac-hero__ambient" aria-hidden="true"></div>
+  <div class="container pac-hero__grid">
+    <div class="pac-hero__content">
+      <span class="pac-kicker pac-kicker--light">Portal del paciente</span>
+      <h1 class="pac-hero__title">Tu atención médica <span class="pac-hero__highlight">comienza aquí</span></h1>
+      <p class="pac-hero__lead">
+        Prepara tu solicitud de consulta presencial o telemedicina y encuentra toda la orientación práctica que necesitas para tu visita en NOVACARE Clínica Integral.
+      </p>
+      <nav class="pac-hero__anchors" aria-label="Accesos rápidos de esta página">
+        <a href="#reservar-cita">Solicitar cita</a>
+        <a href="#guia-paciente">Guía de visita</a>
+        <a href="#preguntas-frecuentes">Preguntas frecuentes</a>
+        <a href="#contacto">Ubicación y contacto</a>
+      </nav>
+    </div>
+
+    <div class="pac-hero__media">
+      <img
+        src="/images/recepcion-citas-hospital.webp"
+        alt="Recepción y área de atención al paciente de NOVACARE Clínica Integral"
+        width="1100"
+        height="749"
+        fetchpriority="high"
+      />
+    </div>
+  </div>
+</section>
+
+<!-- 2. FORMULARIO DE SOLICITUD DE CITA + PANEL DE URGENCIAS 24H -->
+<section id="reservar-cita" class="pac-booking">
+  <div class="container pac-booking__grid">
+    <!-- Formulario principal -->
+    <div class="pac-form-card">
+      <div class="pac-form-card__head">
+        <span class="pac-kicker">Solicitud en línea</span>
+        <h2 class="pac-title">Solicitar una cita médica</h2>
+        <p class="pac-text">
+          Completa tus datos para preparar tu solicitud. Nuestro equipo de admisión verificará la disponibilidad y confirmará tu horario por teléfono o WhatsApp.
+        </p>
+      </div>
+
+      <form class="pac-form" data-booking-form novalidate>
+        <div class="pac-field pac-field--full">
+          <label for="cita-nombre">Nombre completo *</label>
+          <input id="cita-nombre" name="nombre" type="text" required autocomplete="name" placeholder="Ej. María Elena Rojas" />
+          <p class="pac-field__error" data-error-for="nombre" role="alert"></p>
+        </div>
+
+        <div class="pac-field">
+          <label for="cita-telefono">Número de teléfono *</label>
+          <input id="cita-telefono" name="telefono" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+591 700 00000" />
+          <p class="pac-field__error" data-error-for="telefono" role="alert"></p>
+        </div>
+
+        <div class="pac-field">
+          <label for="cita-correo">Correo electrónico *</label>
+          <input id="cita-correo" name="correo" type="email" required autocomplete="email" inputmode="email" placeholder="paciente@correo.com" />
+          <p class="pac-field__error" data-error-for="correo" role="alert"></p>
+        </div>
+
+        <div class="pac-field">
+          <label for="cita-especialidad">Especialidad médica *</label>
+          <select id="cita-especialidad" name="especialidad" required data-booking-specialty>
+            <option value="">Selecciona una especialidad</option>
+            <option value="Cardiología">Cardiología</option>
+            <option value="Pediatría">Pediatría</option>
+            <option value="Neurología">Neurología</option>
+            <option value="Ginecología">Ginecología</option>
+            <option value="Traumatología">Traumatología</option>
+            <option value="Dermatología">Dermatología</option>
+            <option value="Oncología">Oncología</option>
+            <option value="Medicina interna">Medicina interna</option>
+            <option value="Oftalmología">Oftalmología</option>
+            <option value="Urología">Urología</option>
+            <option value="Endocrinología">Endocrinología</option>
+            <option value="Gastroenterología">Gastroenterología</option>
+          </select>
+          <p class="pac-field__error" data-error-for="especialidad" role="alert"></p>
+        </div>
+
+        <div class="pac-field">
+          <label for="cita-medico">Médico (opcional)</label>
+          <select id="cita-medico" name="medico" data-booking-doctor>
+            <option value="Cualquier especialista disponible">Cualquier especialista disponible</option>
+            <option value="Dra. Valeria Mendoza" data-spec="Cardiología">Dra. Valeria Mendoza (Cardiología)</option>
+            <option value="Dr. Alejandro Rojas" data-spec="Traumatología">Dr. Alejandro Rojas (Traumatología)</option>
+            <option value="Dra. Camila Fernández" data-spec="Pediatría">Dra. Camila Fernández (Pediatría)</option>
+            <option value="Dr. Sebastián Vargas" data-spec="Neurología">Dr. Sebastián Vargas (Neurología)</option>
+            <option value="Dra. Daniela Suárez" data-spec="Ginecología">Dra. Daniela Suárez (Ginecología)</option>
+            <option value="Dr. Mauricio Herrera" data-spec="Medicina interna">Dr. Mauricio Herrera (Medicina interna)</option>
+            <option value="Dra. Andrea Salinas" data-spec="Dermatología">Dra. Andrea Salinas (Dermatología)</option>
+            <option value="Dr. Nicolás Méndez" data-spec="Oftalmología">Dr. Nicolás Méndez (Oftalmología)</option>
+          </select>
+        </div>
+
+        <div class="pac-field">
+          <label for="cita-fecha">Fecha preferida *</label>
+          <input id="cita-fecha" name="fecha" type="date" required data-booking-date />
+          <p class="pac-field__error" data-error-for="fecha" role="alert"></p>
+        </div>
+
+        <div class="pac-field">
+          <label for="cita-horario">Horario preferido *</label>
+          <select id="cita-horario" name="horario" required>
+            <option value="">Selecciona una franja horaria</option>
+            <option value="Mañana (07:00 - 12:00)">Mañana (07:00 - 12:00)</option>
+            <option value="Tarde (14:00 - 18:00)">Tarde (14:00 - 18:00)</option>
+            <option value="Fin de jornada (18:00 - 20:00)">Fin de jornada (18:00 - 20:00)</option>
+          </select>
+          <p class="pac-field__error" data-error-for="horario" role="alert"></p>
+        </div>
+
+        <div class="pac-field pac-field--full">
+          <label for="cita-modalidad">Modalidad de consulta</label>
+          <select id="cita-modalidad" name="modalidad">
+            <option value="Presencial en clínica">Presencial en clínica (Av. Las Américas 245)</option>
+            <option value="Telemedicina (videoconsulta)">Telemedicina (videoconsulta)</option>
+          </select>
+        </div>
+
+        <div class="pac-field pac-field--full">
+          <label for="cita-motivo">Motivo de consulta (opcional)</label>
+          <textarea
+            id="cita-motivo"
+            name="motivo"
+            rows="3"
+            placeholder="Describe brevemente tus síntomas, chequeo preventivo o estudios a revisar..."
+          ></textarea>
+        </div>
+
+        <div class="pac-form__footer pac-field--full">
+          <button type="submit" class="pac-btn pac-btn--primary">
+            <span class="material-symbols-outlined" aria-hidden="true">send</span>
+            <span>Preparar solicitud de cita</span>
+          </button>
+          <p class="pac-form__note">
+            * Esta solicitud no confirma automáticamente un turno; Admisión validará la agenda y te responderá a la brevedad.
+          </p>
+        </div>
+      </form>
+
+      <!-- Panel visual de confirmación tras validar el formulario -->
+      <div class="pac-confirmation" data-booking-confirmation hidden aria-live="polite">
+        <div class="pac-confirmation__badge">
+          <span class="material-symbols-outlined icon-filled" aria-hidden="true">check_circle</span>
+          <span>Solicitud lista para enviar</span>
+        </div>
+        <h3 class="pac-confirmation__title">Hemos preparado tu solicitud de cita</h3>
+        <p class="pac-confirmation__lead">
+          Revisa el resumen de tus datos y presiona el botón de WhatsApp para enviarla directamente al equipo de Admisión de NOVACARE y confirmar disponibilidad.
+        </p>
+
+        <dl class="pac-confirmation__summary" data-booking-summary></dl>
+
+        <div class="pac-confirmation__actions">
+          <button type="button" class="pac-btn pac-btn--whatsapp" data-send-booking-whatsapp>
+            <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+            <span>Enviar solicitud por WhatsApp</span>
+          </button>
+          <button type="button" class="pac-btn pac-btn--outline" data-reset-booking>
+            <span>Editar o nueva solicitud</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra lateral de Urgencias 24 horas -->
+    <aside class="pac-sidebar">
+      <div class="pac-emergency-card">
+        <div class="pac-emergency-card__pill">
+          <span class="pac-emergency-card__dot" aria-hidden="true"></span>
+          <span>Atención inmediata</span>
+        </div>
+        <h2 class="pac-emergency-card__title">Urgencias las 24 horas</h2>
+        <p class="pac-emergency-card__text">
+          Si presentas una emergencia médica, acude directamente a nuestra guardia o comunícate de inmediato con nuestra central de urgencias.
+        </p>
+
+        <a href="tel:+59146642080" class="pac-emergency-card__phone">
+          <span class="material-symbols-outlined" aria-hidden="true">emergency</span>
+          <div>
+            <span>Teléfono directo de urgencias</span>
+            <strong>+591 4 664 2080</strong>
+          </div>
+        </a>
+
+        <button type="button" class="pac-btn pac-btn--sky pac-btn--block" data-pac-whatsapp="urgenciasOrientacion">
+          <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+          <span>Escribir a guardia por WhatsApp</span>
+        </button>
+
+        <div class="pac-emergency-card__address">
+          <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+          <span>Av. Las Américas 245, Tarija · Acceso directo de ambulancias</span>
+        </div>
+      </div>
+
+      <div class="pac-hours-card">
+        <h3>Horarios de atención</h3>
+        <ul>
+          <li>
+            <span>Consulta externa</span>
+            <strong>Lun – Sáb · 07:00 – 20:00</strong>
+          </li>
+          <li>
+            <span>Laboratorio ambulatorio</span>
+            <strong>Lun – Sáb · 07:00 – 19:30</strong>
+          </li>
+          <li>
+            <span>Urgencias y guardia</span>
+            <strong>Todos los días · 24 horas</strong>
+          </li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- 3. INFORMACIÓN PARA PACIENTES -->
+<section id="guia-paciente" class="pac-guide" data-reveal>
+  <div class="container">
+    <div class="pac-section-head">
+      <span class="pac-kicker">Guía para tu visita</span>
+      <h2 class="pac-title">Información para pacientes</h2>
+    </div>
+
+    <div class="pac-guide__grid">
+      <article class="pac-guide-card">
+        <span class="pac-guide-card__icon"><span class="material-symbols-outlined" aria-hidden="true">assignment</span></span>
+        <h3>Antes de tu consulta</h3>
+        <p>Llega 15 minutos antes, trae tu documento de identidad y estudios médicos previos relevantes.</p>
+      </article>
+
+      <article class="pac-guide-card">
+        <span class="pac-guide-card__icon"><span class="material-symbols-outlined" aria-hidden="true">biotech</span></span>
+        <h3>Preparación para exámenes</h3>
+        <p>Verifica si tu análisis requiere ayuno de 8 a 12 horas o hidratación previa para ecografías.</p>
+      </article>
+
+      <article class="pac-guide-card">
+        <span class="pac-guide-card__icon"><span class="material-symbols-outlined" aria-hidden="true">bed</span></span>
+        <h3>Sobre hospitalización</h3>
+        <p>Presenta tu orden de internación en Admisión. Contamos con habitaciones cómodas y alimentación clínica.</p>
+      </article>
+
+      <article class="pac-guide-card">
+        <span class="pac-guide-card__icon"><span class="material-symbols-outlined" aria-hidden="true">group</span></span>
+        <h3>Para acompañantes</h3>
+        <p>Respetamos horarios de visita amplios manteniendo el descanso, silencio y bioseguridad en salas.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. PREGUNTAS FRECUENTES (ACORDEÓN INTERACTIVO) -->
+<section id="preguntas-frecuentes" class="pac-faq" data-reveal>
+  <div class="container pac-faq__wrap">
+    <div class="pac-section-head">
+      <span class="pac-kicker">Orientación al paciente</span>
+      <h2 class="pac-title">Preguntas frecuentes</h2>
+    </div>
+
+    <div class="pac-accordion" data-pac-accordion>
+      <div class="pac-accordion__item is-open">
+        <button type="button" class="pac-accordion__trigger" aria-expanded="true">
+          <span>¿Cómo puedo reservar una cita?</span>
+          <span class="material-symbols-outlined pac-accordion__chevron" aria-hidden="true">expand_more</span>
+        </button>
+        <div class="pac-accordion__panel">
+          <p>Puedes completar el formulario en esta misma página para enviarnos tu solicitud por WhatsApp, llamar al +591 4 664 2080 o escribirnos directamente al +591 729 45678.</p>
+        </div>
+      </div>
+
+      <div class="pac-accordion__item">
+        <button type="button" class="pac-accordion__trigger" aria-expanded="false">
+          <span>¿Qué documentos debo llevar?</span>
+          <span class="material-symbols-outlined pac-accordion__chevron" aria-hidden="true">expand_more</span>
+        </button>
+        <div class="pac-accordion__panel" hidden>
+          <p>Solo necesitas tu cédula de identidad vigente y, si cuentas con ellos, exámenes recientes o lista de medicamentos actuales.</p>
+        </div>
+      </div>
+
+      <div class="pac-accordion__item">
+        <button type="button" class="pac-accordion__trigger" aria-expanded="false">
+          <span>¿Cómo puedo cancelar o reprogramar una cita?</span>
+          <span class="material-symbols-outlined pac-accordion__chevron" aria-hidden="true">expand_more</span>
+        </button>
+        <div class="pac-accordion__panel" hidden>
+          <p>Comunícate por WhatsApp o teléfono al menos 4 horas antes de tu turno para reasignar tu consulta sin inconvenientes.</p>
+        </div>
+      </div>
+
+      <div class="pac-accordion__item">
+        <button type="button" class="pac-accordion__trigger" aria-expanded="false">
+          <span>¿Dónde puedo consultar los horarios?</span>
+          <span class="material-symbols-outlined pac-accordion__chevron" aria-hidden="true">expand_more</span>
+        </button>
+        <div class="pac-accordion__panel" hidden>
+          <p>Nuestro horario general de atención ambulatoria es de lunes a sábado de 07:00 a 20:00, y el área de urgencias funciona las 24 horas.</p>
+        </div>
+      </div>
+
+      <div class="pac-accordion__item">
+        <button type="button" class="pac-accordion__trigger" aria-expanded="false">
+          <span>¿Cómo puedo solicitar información sobre los servicios?</span>
+          <span class="material-symbols-outlined pac-accordion__chevron" aria-hidden="true">expand_more</span>
+        </button>
+        <div class="pac-accordion__panel" hidden>
+          <p>Escríbenos a contacto@novacare.bo o al WhatsApp +591 729 45678 indicando el estudio o especialidad de tu interés.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. UBICACIÓN Y CONTACTO -->
+<section id="contacto" class="pac-contact" data-reveal>
+  <div class="container pac-contact__grid">
+    <div class="pac-contact__info">
+      <span class="pac-kicker">Visítanos</span>
+      <h2 class="pac-title">Ubicación y contacto</h2>
+      <ul class="pac-contact__list">
+        <li>
+          <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+          <div>
+            <strong>Dirección</strong>
+            <p>Av. Las Américas 245, Tarija, Bolivia</p>
+          </div>
+        </li>
+        <li>
+          <span class="material-symbols-outlined" aria-hidden="true">call</span>
+          <div>
+            <strong>Teléfono</strong>
+            <p><a href="tel:+59146642080">+591 4 664 2080</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+          <div>
+            <strong>WhatsApp</strong>
+            <p>
+              <button type="button" class="pac-inline-wa" data-pac-whatsapp="consultaUbicacion">
+                +591 729 45678 (Abrir conversación)
+              </button>
+            </p>
+          </div>
+        </li>
+        <li>
+          <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+          <div>
+            <strong>Correo electrónico</strong>
+            <p><a href="mailto:contacto@novacare.bo">contacto@novacare.bo</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+          <div>
+            <strong>Horarios de atención</strong>
+            <p>Lunes a sábado, 07:00 a 20:00 · Urgencias 24 horas</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="pac-location-card">
+      <div class="pac-location-card__top">
+        <span class="pac-location-card__pin">
+          <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+        </span>
+        <h3>NOVACARE Clínica Integral</h3>
+        <p class="pac-location-card__addr">Av. Las Américas 245 · Zona Central, Tarija, Bolivia</p>
+        <p class="pac-location-card__meta">Estacionamiento para pacientes y acceso de ambulancias 24/7</p>
+        <a
+          href="https://maps.google.com/?q=Av.+Las+Americas+245+Tarija+Bolivia"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="pac-btn pac-btn--navy"
+        >
+          <span>Abrir en Google Maps</span>
+          <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+        </a>
+      </div>
+      <div class="pac-location-card__media">
+        <img
+          src="/images/fachada-clinica-novacare.webp"
+          alt="Fachada de NOVACARE Clínica Integral en Av. Las Américas 245, Tarija"
+          width="1280"
+          height="851"
+          loading="lazy"
+          class="pac-location-card__photo"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import './pacientes-y-citas';
+</script>

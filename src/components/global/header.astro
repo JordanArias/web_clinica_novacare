@@ -1,0 +1,81 @@
+---
+/**
+ * Componente global de navegación principal (Header).
+ * Incluye logotipo NOVACARE, enlaces a las seis páginas, botón de reserva y menú móvil.
+ */
+import './header.css';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const esRutaActiva = (ruta: string) => {
+  if (ruta === '/') {
+    return currentPath === '/' || currentPath === '';
+  }
+  return currentPath.startsWith(ruta);
+};
+---
+
+<header class="site-header" data-site-header>
+  <div class="container site-header__inner">
+    <a href="/" class="site-header__brand" aria-label="NOVACARE Clínica Integral - Inicio">
+      <svg class="site-header__logo-icon" width="42" height="42" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="url(#novacareHeaderGrad)"></rect>
+        <path d="M20 7C20 7 29 10.5 29 19.5C29 26.2 24.4 31.3 20 33C15.6 31.3 11 26.2 11 19.5C11 10.5 20 7 20 7Z" fill="#DDF2FC"></path>
+        <path d="M18.25 14H21.75V18.25H26V21.75H21.75V26H18.25V21.75H14V18.25H18.25V14Z" fill="#0879C9"></path>
+        <defs>
+          <linearGradient id="novacareHeaderGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#0A93EC"></stop>
+            <stop offset="1" stop-color="#0879C9"></stop>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="site-header__brand-text">
+        <span class="site-header__brand-name">NOVACARE</span>
+        <span class="site-header__brand-sub">Clínica Integral</span>
+      </div>
+    </a>
+
+    <nav class="site-header__nav" aria-label="Navegación principal">
+      <a href="/" class:list={['site-header__link', { 'is-active': esRutaActiva('/') }]} aria-current={esRutaActiva('/') ? 'page' : undefined}>Inicio</a>
+      <a href="/nosotros/" class:list={['site-header__link', { 'is-active': esRutaActiva('/nosotros') }]} aria-current={esRutaActiva('/nosotros') ? 'page' : undefined}>Nosotros</a>
+      <a href="/especialidades-medicas/" class:list={['site-header__link', { 'is-active': esRutaActiva('/especialidades-medicas') }]} aria-current={esRutaActiva('/especialidades-medicas') ? 'page' : undefined}>Especialidades</a>
+      <a href="/servicios/" class:list={['site-header__link', { 'is-active': esRutaActiva('/servicios') }]} aria-current={esRutaActiva('/servicios') ? 'page' : undefined}>Servicios</a>
+      <a href="/equipo-medico/" class:list={['site-header__link', { 'is-active': esRutaActiva('/equipo-medico') }]} aria-current={esRutaActiva('/equipo-medico') ? 'page' : undefined}>Médicos</a>
+      <a href="/pacientes-y-citas/" class:list={['site-header__link', { 'is-active': esRutaActiva('/pacientes-y-citas') }]} aria-current={esRutaActiva('/pacientes-y-citas') ? 'page' : undefined}>Pacientes</a>
+    </nav>
+
+    <div class="site-header__actions">
+      <a href="/pacientes-y-citas/#reservar-cita" class="site-header__cta">
+        <span class="material-symbols-outlined site-header__cta-icon" aria-hidden="true">calendar_month</span>
+        <span>Reservar cita</span>
+      </a>
+
+      <button type="button" class="site-header__toggle" data-menu-toggle aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="menu-movil-novacare">
+        <span class="material-symbols-outlined" data-menu-icon aria-hidden="true">menu</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="menu-movil-novacare" class="site-header__mobile-drawer" data-mobile-menu hidden>
+    <nav class="container site-header__mobile-nav" aria-label="Navegación móvil">
+      <a href="/" class:list={['site-header__mobile-link', { 'is-active': esRutaActiva('/') }]} aria-current={esRutaActiva('/') ? 'page' : undefined}>Inicio</a>
+      <a href="/nosotros/" class:list={['site-header__mobile-link', { 'is-active': esRutaActiva('/nosotros') }]} aria-current={esRutaActiva('/nosotros') ? 'page' : undefined}>Nosotros</a>
+      <a href="/especialidades-medicas/" class:list={['site-header__mobile-link', { 'is-active': esRutaActiva('/especialidades-medicas') }]} aria-current={esRutaActiva('/especialidades-medicas') ? 'page' : undefined}>Especialidades médicas</a>
+      <a href="/servicios/" class:list={['site-header__mobile-link', { 'is-active': esRutaActiva('/servicios') }]} aria-current={esRutaActiva('/servicios') ? 'page' : undefined}>Servicios clínicos</a>
+      <a href="/equipo-medico/" class:list={['site-header__mobile-link', { 'is-active': esRutaActiva('/equipo-medico') }]} aria-current={esRutaActiva('/equipo-medico') ? 'page' : undefined}>Equipo médico</a>
+      <a href="/pacientes-y-citas/" class:list={['site-header__mobile-link', { 'is-active': esRutaActiva('/pacientes-y-citas') }]} aria-current={esRutaActiva('/pacientes-y-citas') ? 'page' : undefined}>Pacientes y citas</a>
+      <a href="/pacientes-y-citas/#reservar-cita" class="site-header__mobile-cta">
+        <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+        <span>Reservar cita ahora</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import './header';
+</script>

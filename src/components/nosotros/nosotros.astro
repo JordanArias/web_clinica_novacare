@@ -1,0 +1,363 @@
+---
+/**
+ * Módulo Nosotros – NOVACARE Clínica Integral.
+ * Presenta la historia, misión, visión, valores, infraestructura, tecnología
+ * y galería fotográfica interactiva de la clínica.
+ */
+import './nosotros.css';
+---
+
+<!-- 1. HERO INSTITUCIONAL -->
+<section class="nos-hero">
+  <div class="nos-hero__ambient" aria-hidden="true"></div>
+  <div class="container nos-hero__grid">
+    <div class="nos-hero__content">
+      <span class="nos-kicker nos-kicker--light">Nuestra institución · Desde 2011</span>
+      <h1 class="nos-hero__title">Conoce <span class="nos-hero__highlight">NOVACARE</span></h1>
+      <p class="nos-hero__lead">
+        Una clínica comprometida con tu salud y bienestar, integrando talento médico, equipamiento moderno y calidez humana en cada consulta para las familias de Tarija.
+      </p>
+      <div class="nos-hero__actions">
+        <a href="/pacientes-y-citas/#reservar-cita" class="nos-btn nos-btn--primary">
+          <span>Reservar consulta</span>
+          <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+        </a>
+        <a href="#galeria-instalaciones" class="nos-btn nos-btn--outline-light">
+          <span>Recorrer instalaciones</span>
+          <span class="material-symbols-outlined" aria-hidden="true">photo_library</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="nos-hero__media">
+      <div class="nos-hero__photo-card">
+        <img
+          src="/images/fachada-clinica-novacare.webp"
+          alt="Instalaciones exteriores de NOVACARE Clínica Integral en Tarija"
+          width="1280"
+          height="851"
+          fetchpriority="high"
+        />
+        <div class="nos-hero__badge">
+          <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+          <div>
+            <strong>Av. Las Américas 245</strong>
+            <span>Zona Central · Tarija, Bolivia</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. NUESTRA HISTORIA (LÍNEA DE TIEMPO VISUAL) -->
+<section class="nos-history" data-reveal>
+  <div class="container nos-history__grid">
+    <div class="nos-history__intro">
+      <span class="nos-kicker">Trayectoria desde 2011</span>
+      <h2 class="nos-title">Nuestra historia</h2>
+      <p class="nos-text">
+        NOVACARE nació en 2011 con el propósito de ofrecer atención médica integral y accesible para las familias de Tarija. A lo largo de más de una década hemos evolucionado integrando infraestructura hospitalaria moderna, especialidades clave y protocolos continuos de bioseguridad.
+      </p>
+    </div>
+
+    <div class="nos-timeline">
+      <article class="nos-timeline__card">
+        <span class="nos-timeline__year">2011</span>
+        <h3 class="nos-timeline__title">Fundación</h3>
+        <p class="nos-timeline__desc">
+          Inicio de operaciones con seis consultorios de medicina general, pediatría y laboratorio clínico.
+        </p>
+      </article>
+
+      <article class="nos-timeline__card">
+        <span class="nos-timeline__year">2017</span>
+        <h3 class="nos-timeline__title">Expansión quirúrgica</h3>
+        <p class="nos-timeline__desc">
+          Inauguración de quirófanos modernos, área de hospitalización e imagenología digital.
+        </p>
+      </article>
+
+      <article class="nos-timeline__card nos-timeline__card--featured">
+        <span class="nos-timeline__year">Hoy</span>
+        <h3 class="nos-timeline__title">Clínica integral</h3>
+        <p class="nos-timeline__desc">
+          Más de 30 especialistas, urgencias 24 horas, telemedicina y estándares continuos de bioseguridad.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3. MISIÓN Y VISIÓN -->
+<section class="nos-purpose" data-reveal>
+  <div class="container nos-purpose__grid">
+    <article class="nos-purpose__card">
+      <div class="nos-purpose__header">
+        <span class="nos-purpose__icon">
+          <span class="material-symbols-outlined" aria-hidden="true">flag</span>
+        </span>
+        <div>
+          <span class="nos-purpose__eyebrow">Nuestro propósito diario</span>
+          <h2 class="nos-purpose__title">Nuestra Misión</h2>
+        </div>
+      </div>
+      <p class="nos-purpose__text">
+        Brindar servicios de salud integrales con calidad, ética y calidez humana, acompañando a cada paciente con soluciones médicas oportunas y confiables.
+      </p>
+    </article>
+
+    <article class="nos-purpose__card nos-purpose__card--navy">
+      <div class="nos-purpose__header">
+        <span class="nos-purpose__icon nos-purpose__icon--light">
+          <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+        </span>
+        <div>
+          <span class="nos-purpose__eyebrow nos-purpose__eyebrow--light">Mirada al futuro</span>
+          <h2 class="nos-purpose__title nos-purpose__title--light">Nuestra Visión</h2>
+        </div>
+      </div>
+      <p class="nos-purpose__text nos-purpose__text--light">
+        Ser una institución médica referente por su innovación, excelencia y compromiso con los pacientes, consolidando una cultura de prevención y bienestar duradero.
+      </p>
+    </article>
+  </div>
+</section>
+
+<!-- 4. NUESTROS VALORES -->
+<section class="nos-values" data-reveal>
+  <div class="container">
+    <div class="nos-section-head">
+      <span class="nos-kicker">Principios institucionales</span>
+      <h2 class="nos-title">Nuestros valores</h2>
+      <p class="nos-text">Cada decisión médica y administrativa se sostiene sobre cinco pilares que guían el cuidado de nuestros pacientes.</p>
+    </div>
+
+    <div class="nos-values__grid">
+      <article class="nos-value-card">
+        <span class="nos-value-card__icon"><span class="material-symbols-outlined" aria-hidden="true">handshake</span></span>
+        <h3 class="nos-value-card__title">Compromiso</h3>
+        <p class="nos-value-card__desc">Dedicación constante en cada consulta y seguimiento.</p>
+      </article>
+
+      <article class="nos-value-card">
+        <span class="nos-value-card__icon"><span class="material-symbols-outlined" aria-hidden="true">volunteer_activism</span></span>
+        <h3 class="nos-value-card__title">Empatía</h3>
+        <p class="nos-value-card__desc">Escucha atenta y trato cercano hacia el paciente y su familia.</p>
+      </article>
+
+      <article class="nos-value-card">
+        <span class="nos-value-card__icon"><span class="material-symbols-outlined" aria-hidden="true">biotech</span></span>
+        <h3 class="nos-value-card__title">Innovación</h3>
+        <p class="nos-value-card__desc">Actualización continua en diagnóstico y procedimientos clínicos.</p>
+      </article>
+
+      <article class="nos-value-card">
+        <span class="nos-value-card__icon"><span class="material-symbols-outlined" aria-hidden="true">shield_with_heart</span></span>
+        <h3 class="nos-value-card__title">Responsabilidad</h3>
+        <p class="nos-value-card__desc">Ética profesional, transparencia y rigor en cada decisión médica.</p>
+      </article>
+
+      <article class="nos-value-card">
+        <span class="nos-value-card__icon"><span class="material-symbols-outlined" aria-hidden="true">workspace_premium</span></span>
+        <h3 class="nos-value-card__title">Excelencia médica</h3>
+        <p class="nos-value-card__desc">Protocolos clínicos respaldados por evidencia y seguridad.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. INFRAESTRUCTURA HOSPITALARIA Y TECNOLOGÍA MÉDICA -->
+<section class="nos-facilities" data-reveal>
+  <div class="container nos-facilities__stack">
+    <!-- Bloque 1: Infraestructura -->
+    <div class="nos-feature-row">
+      <div class="nos-feature-row__media">
+        <img
+          src="/images/habitacion-hospitalizacion.webp"
+          alt="Habitación moderna de hospitalización en NOVACARE Clínica Integral"
+          width="1000"
+          height="625"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="nos-feature-row__content">
+        <span class="nos-kicker">Espacios diseñados para tu confort</span>
+        <h2 class="nos-title">Infraestructura hospitalaria</h2>
+        <ul class="nos-feature-list">
+          <li>
+            <span class="material-symbols-outlined icon-filled" aria-hidden="true">check_circle</span>
+            <span><strong>Recepción:</strong> Áreas amplias de admisión ágil y salas de espera confortables.</span>
+          </li>
+          <li>
+            <span class="material-symbols-outlined icon-filled" aria-hidden="true">check_circle</span>
+            <span><strong>Consultorios:</strong> Espacios privados y equipados para más de 12 especialidades.</span>
+          </li>
+          <li>
+            <span class="material-symbols-outlined icon-filled" aria-hidden="true">check_circle</span>
+            <span><strong>Quirófanos:</strong> Salas quirúrgicas con flujo laminar y monitoreo anestésico integral.</span>
+          </li>
+          <li>
+            <span class="material-symbols-outlined icon-filled" aria-hidden="true">check_circle</span>
+            <span><strong>Laboratorios:</strong> Procesamiento automatizado con trazabilidad de muestras.</span>
+          </li>
+          <li>
+            <span class="material-symbols-outlined icon-filled" aria-hidden="true">check_circle</span>
+            <span><strong>Habitaciones de hospitalización:</strong> Suites individuales y compartidas pensadas para la recuperación tranquila.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bloque 2: Tecnología -->
+    <div class="nos-feature-row nos-feature-row--reversed">
+      <div class="nos-feature-row__media">
+        <img
+          src="/images/imagenologia-resonancia.webp"
+          alt="Sala de diagnóstico por imágenes de alta precisión en NOVACARE"
+          width="1000"
+          height="666"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="nos-feature-row__content">
+        <span class="nos-kicker">Precisión clínica</span>
+        <h2 class="nos-title">Tecnología médica</h2>
+        <ul class="nos-feature-list">
+          <li>
+            <span class="material-symbols-outlined" aria-hidden="true">biotech</span>
+            <span><strong>Equipos de diagnóstico:</strong> Analizadores clínicos de alta sensibilidad para resultados oportunos.</span>
+          </li>
+          <li>
+            <span class="material-symbols-outlined" aria-hidden="true">radiology</span>
+            <span><strong>Imagenología avanzada:</strong> Tomografía multicorte, resonancia magnética y ecografía Doppler.</span>
+          </li>
+          <li>
+            <span class="material-symbols-outlined" aria-hidden="true">monitor_heart</span>
+            <span><strong>Sistemas de monitoreo:</strong> Telemetría multiparamétrica continua en UCI y recuperación.</span>
+          </li>
+          <li>
+            <span class="material-symbols-outlined" aria-hidden="true">surgical</span>
+            <span><strong>Equipamiento quirúrgico moderno:</strong> Torres de laparoscopía e instrumental de mínima invasión.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. INDICADORES INSTITUCIONALES -->
+<section class="nos-metrics" data-reveal>
+  <div class="container nos-metrics__grid">
+    <div class="nos-metric">
+      <p class="nos-metric__number">15</p>
+      <p class="nos-metric__label">Años de trayectoria</p>
+    </div>
+    <div class="nos-metric">
+      <p class="nos-metric__number">30</p>
+      <p class="nos-metric__label">Especialistas</p>
+    </div>
+    <div class="nos-metric">
+      <p class="nos-metric__number">20.000</p>
+      <p class="nos-metric__label">Pacientes atendidos</p>
+    </div>
+    <div class="nos-metric">
+      <p class="nos-metric__number">24h</p>
+      <p class="nos-metric__label">Atención de urgencias</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. GALERÍA FOTOGRÁFICA DE INSTALACIONES -->
+<section id="galeria-instalaciones" class="nos-gallery" data-reveal>
+  <div class="container">
+    <div class="nos-section-head">
+      <span class="nos-kicker">Conoce nuestros espacios</span>
+      <h2 class="nos-title">Galería de instalaciones</h2>
+      <p class="nos-text">Selecciona cualquier fotografía para verla en detalle y conocer nuestras áreas clínicas.</p>
+    </div>
+
+    <div class="nos-gallery__grid">
+      <figure class="nos-gallery__item nos-gallery__item--wide">
+        <button type="button" class="nos-gallery__trigger" data-lightbox-src="/images/quirofano-tecnologia.webp" data-lightbox-caption="Quirófanos equipados con flujo laminar y soporte anestésico integral">
+          <img src="/images/quirofano-tecnologia.webp" alt="Quirófanos modernos de NOVACARE" width="1100" height="1167" loading="lazy" />
+          <figcaption class="nos-gallery__caption">Quirófanos equipados</figcaption>
+        </button>
+      </figure>
+
+      <figure class="nos-gallery__item">
+        <button type="button" class="nos-gallery__trigger" data-lightbox-src="/images/imagenologia-resonancia.webp" data-lightbox-caption="Área de imagenología avanzada con tomografía y resonancia magnética">
+          <img src="/images/imagenologia-resonancia.webp" alt="Sala de diagnóstico por imágenes" width="1000" height="666" loading="lazy" />
+          <figcaption class="nos-gallery__caption">Área de imagenología avanzada</figcaption>
+        </button>
+      </figure>
+
+      <figure class="nos-gallery__item">
+        <button type="button" class="nos-gallery__trigger" data-lightbox-src="/images/laboratorio-clinico.webp" data-lightbox-caption="Laboratorio clínico automatizado con trazabilidad de muestras">
+          <img src="/images/laboratorio-clinico.webp" alt="Laboratorio clínico automatizado" width="1000" height="666" loading="lazy" />
+          <figcaption class="nos-gallery__caption">Laboratorio clínico integral</figcaption>
+        </button>
+      </figure>
+
+      <figure class="nos-gallery__item">
+        <button type="button" class="nos-gallery__trigger" data-lightbox-src="/images/recepcion-citas-hospital.webp" data-lightbox-caption="Recepción principal y áreas amplias de admisión para pacientes">
+          <img src="/images/recepcion-citas-hospital.webp" alt="Recepción y salas de espera de NOVACARE" width="1100" height="749" loading="lazy" />
+          <figcaption class="nos-gallery__caption">Recepción y admisión</figcaption>
+        </button>
+      </figure>
+
+      <figure class="nos-gallery__item nos-gallery__item--wide">
+        <button type="button" class="nos-gallery__trigger" data-lightbox-src="/images/urgencias-guardia.webp" data-lightbox-caption="Área de urgencias activa las 24 horas con equipo médico de guardia">
+          <img src="/images/urgencias-guardia.webp" alt="Guardia de urgencias 24 horas en NOVACARE" width="1000" height="665" loading="lazy" />
+          <figcaption class="nos-gallery__caption">Guardia de urgencias 24h</figcaption>
+        </button>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 8. BANNER DE CONTACTO Y RESERVA -->
+<section class="nos-cta-band" data-reveal>
+  <div class="container">
+    <div class="nos-cta-box">
+      <div class="nos-cta-box__copy">
+        <span class="nos-kicker nos-kicker--light">Estamos para orientarte</span>
+        <h2 class="nos-title nos-title--light">¿Deseas programar una visita o consulta?</h2>
+        <p class="nos-cta-box__text">
+          Nuestro equipo de admisión está listo para orientarte por teléfono, WhatsApp o solicitud en línea.
+        </p>
+      </div>
+      <div class="nos-cta-box__actions">
+        <a href="/pacientes-y-citas/#reservar-cita" class="nos-btn nos-btn--primary">
+          <span>Reservar cita</span>
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+        </a>
+        <a href="/pacientes-y-citas/#contacto" class="nos-btn nos-btn--outline-light">
+          <span>Ver ubicación</span>
+        </a>
+        <button type="button" class="nos-btn nos-btn--sky" data-nosotros-whatsapp="visitaInstitucional">
+          <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+          <span>Consultar por WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX DE GALERÍA -->
+<div class="nos-lightbox" data-nosotros-lightbox hidden role="dialog" aria-modal="true" aria-label="Vista ampliada de instalaciones">
+  <div class="nos-lightbox__backdrop" data-lightbox-close></div>
+  <div class="nos-lightbox__content">
+    <button type="button" class="nos-lightbox__close" data-lightbox-close aria-label="Cerrar vista ampliada">
+      <span class="material-symbols-outlined" aria-hidden="true">close</span>
+    </button>
+    <img src="" alt="" data-lightbox-img />
+    <p class="nos-lightbox__caption" data-lightbox-text></p>
+  </div>
+</div>
+
+<script>
+  import './nosotros';
+</script>

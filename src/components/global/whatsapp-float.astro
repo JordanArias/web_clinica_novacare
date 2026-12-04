@@ -1,0 +1,22 @@
+---
+/**
+ * Componente global de acceso rápido por WhatsApp flotante.
+ * Administra su propia configuración e interacción de manera independiente.
+ */
+import './whatsapp-float.css';
+---
+
+<button
+  type="button"
+  class="whatsapp-float"
+  data-whatsapp-float
+  aria-label="Contactar con NOVACARE por WhatsApp"
+>
+  <span class="whatsapp-float__pulse" aria-hidden="true"></span>
+  <span class="material-symbols-outlined whatsapp-float__icon" aria-hidden="true">chat</span>
+  <span class="whatsapp-float__label">WhatsApp</span>
+</button>
+
+<script>
+  import './whatsapp-float';
+</script>

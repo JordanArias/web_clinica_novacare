@@ -35,9 +35,10 @@ interface ConfiguracionWhatsAppBizFlow {
 
 const configuracionWhatsAppBizFlow: ConfiguracionWhatsAppBizFlow = {
   // <-- MODIFICAR AQUÍ el número de WhatsApp de BizFlow
-  numero: '59172945678',
+  numero: '59157936336',
   // <-- MODIFICAR AQUÍ el mensaje predeterminado de WhatsApp
-  mensaje: 'Hola BizFlow, vi esta página web y me gustaría cotizar una web como esta.',
+  mensaje:
+    'Hola BizFlow, vi el sitio web de clínica y me gustaría cotizar su servicio de diseño y desarrollo de sitio web.',
 };
 
 /**

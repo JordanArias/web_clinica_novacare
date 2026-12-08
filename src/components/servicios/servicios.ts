@@ -6,10 +6,8 @@
  */
 
 // ==========================================
-// CONFIGURACIÓN DE WHATSAPP – SERVICIOS
+// CONFIGURACIÓN DE WHATSAPP – SERVICIOS (SIN CONTACTO FIJO)
 // ==========================================
-
-const numeroWhatsAppServicios = '59172945678';
 
 const mensajesWhatsAppServicios: Record<string, string> = {
   consultaGeneral:
@@ -33,7 +31,7 @@ const mensajesWhatsAppServicios: Record<string, string> = {
 
 function abrirWhatsAppServicios(claveMensaje: string): void {
   const mensaje = mensajesWhatsAppServicios[claveMensaje] ?? mensajesWhatsAppServicios.consultaGeneral;
-  const enlaceWhatsApp = `https://wa.me/${numeroWhatsAppServicios}?text=${encodeURIComponent(mensaje)}`;
+  const enlaceWhatsApp = `https://api.whatsapp.com/send?text=${encodeURIComponent(mensaje)}`;
   window.open(enlaceWhatsApp, '_blank', 'noopener,noreferrer');
 }
 

@@ -6,10 +6,8 @@
  */
 
 // ==========================================
-// CONFIGURACIÓN DE WHATSAPP – ESPECIALIDADES
+// CONFIGURACIÓN DE WHATSAPP – ESPECIALIDADES (SIN CONTACTO FIJO)
 // ==========================================
-
-const numeroWhatsAppEspecialidades = '59172945678';
 
 const mensajesWhatsAppEspecialidades: Record<string, string> = {
   cardiologia: 'Hola NOVACARE, quisiera consultar horarios disponibles para una consulta de Cardiología.',
@@ -31,7 +29,7 @@ const mensajesWhatsAppEspecialidades: Record<string, string> = {
 function abrirWhatsAppEspecialidades(claveMensaje: string): void {
   const mensaje =
     mensajesWhatsAppEspecialidades[claveMensaje] ?? mensajesWhatsAppEspecialidades.orientacionEspecialidad;
-  const enlaceWhatsApp = `https://wa.me/${numeroWhatsAppEspecialidades}?text=${encodeURIComponent(mensaje)}`;
+  const enlaceWhatsApp = `https://api.whatsapp.com/send?text=${encodeURIComponent(mensaje)}`;
   window.open(enlaceWhatsApp, '_blank', 'noopener,noreferrer');
 }
 

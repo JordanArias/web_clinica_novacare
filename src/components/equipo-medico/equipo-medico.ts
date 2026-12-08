@@ -6,10 +6,8 @@
  */
 
 // ==========================================
-// CONFIGURACIÓN DE WHATSAPP – EQUIPO MÉDICO
+// CONFIGURACIÓN DE WHATSAPP – EQUIPO MÉDICO (SIN CONTACTO FIJO)
 // ==========================================
-
-const numeroWhatsAppEquipo = '59172945678';
 
 const mensajesWhatsAppEquipo: Record<string, string> = {
   valeriaMendoza: 'Hola NOVACARE, quisiera consultar disponibilidad para consulta de Cardiología con la Dra. Valeria Mendoza.',
@@ -25,7 +23,7 @@ const mensajesWhatsAppEquipo: Record<string, string> = {
 
 function abrirWhatsAppEquipo(claveMensaje: string): void {
   const mensaje = mensajesWhatsAppEquipo[claveMensaje] ?? mensajesWhatsAppEquipo.consultaEquipo;
-  const enlaceWhatsApp = `https://wa.me/${numeroWhatsAppEquipo}?text=${encodeURIComponent(mensaje)}`;
+  const enlaceWhatsApp = `https://api.whatsapp.com/send?text=${encodeURIComponent(mensaje)}`;
   window.open(enlaceWhatsApp, '_blank', 'noopener,noreferrer');
 }
 

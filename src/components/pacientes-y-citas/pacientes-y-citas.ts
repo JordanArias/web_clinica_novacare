@@ -8,10 +8,8 @@
  */
 
 // ==========================================
-// CONFIGURACIÓN DE WHATSAPP – PACIENTES Y CITAS
+// CONFIGURACIÓN DE WHATSAPP – PACIENTES Y CITAS (SIN CONTACTO FIJO)
 // ==========================================
-
-const numeroWhatsAppPacientes = '59172945678';
 
 const mensajesWhatsAppPacientes: Record<string, string> = {
   urgenciasOrientacion:
@@ -33,7 +31,7 @@ interface DatosSolicitudCita {
 }
 
 function abrirEnlaceWhatsApp(textoMensaje: string): void {
-  const enlaceWhatsApp = `https://wa.me/${numeroWhatsAppPacientes}?text=${encodeURIComponent(textoMensaje)}`;
+  const enlaceWhatsApp = `https://api.whatsapp.com/send?text=${encodeURIComponent(textoMensaje)}`;
   window.open(enlaceWhatsApp, '_blank', 'noopener,noreferrer');
 }
 

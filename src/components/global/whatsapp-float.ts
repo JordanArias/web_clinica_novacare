@@ -3,10 +3,9 @@
  */
 
 // ==========================================
-// CONFIGURACIÓN DE WHATSAPP FLOTANTE
+// CONFIGURACIÓN DE WHATSAPP FLOTANTE (SIN CONTACTO FIJO)
 // ==========================================
 
-const numeroWhatsAppFlotante = '59172945678';
 const mensajeWhatsAppFlotante =
   'Hola NOVACARE Clínica Integral, necesito orientación médica o información para agendar una cita.';
 
@@ -15,7 +14,7 @@ function iniciarBotonWhatsAppFlotante(): void {
   if (!botonFlotante) return;
 
   botonFlotante.addEventListener('click', () => {
-    const enlaceWhatsApp = `https://wa.me/${numeroWhatsAppFlotante}?text=${encodeURIComponent(mensajeWhatsAppFlotante)}`;
+    const enlaceWhatsApp = `https://api.whatsapp.com/send?text=${encodeURIComponent(mensajeWhatsAppFlotante)}`;
     window.open(enlaceWhatsApp, '_blank', 'noopener,noreferrer');
   });
 }

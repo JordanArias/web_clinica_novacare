@@ -5,10 +5,8 @@
  */
 
 // ==========================================
-// CONFIGURACIÓN DE WHATSAPP – MÓDULO NOSOTROS
+// CONFIGURACIÓN DE WHATSAPP – MÓDULO NOSOTROS (SIN CONTACTO FIJO)
 // ==========================================
-
-const numeroWhatsAppNosotros = '59172945678';
 
 const mensajesWhatsAppNosotros: Record<string, string> = {
   visitaInstitucional:
@@ -17,7 +15,7 @@ const mensajesWhatsAppNosotros: Record<string, string> = {
 
 function abrirWhatsAppNosotros(claveMensaje: string): void {
   const mensaje = mensajesWhatsAppNosotros[claveMensaje] ?? mensajesWhatsAppNosotros.visitaInstitucional;
-  const enlaceWhatsApp = `https://wa.me/${numeroWhatsAppNosotros}?text=${encodeURIComponent(mensaje)}`;
+  const enlaceWhatsApp = `https://api.whatsapp.com/send?text=${encodeURIComponent(mensaje)}`;
   window.open(enlaceWhatsApp, '_blank', 'noopener,noreferrer');
 }
 

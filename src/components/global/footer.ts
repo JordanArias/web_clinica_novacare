@@ -4,10 +4,8 @@
  */
 
 // ==========================================
-// CONFIGURACIÓN DE WHATSAPP DEL FOOTER
+// CONFIGURACIÓN DE WHATSAPP DEL FOOTER (SIN CONTACTO FIJO)
 // ==========================================
-
-const numeroWhatsAppFooter = '59172945678';
 
 const mensajesWhatsAppFooter: Record<string, string> = {
   contactoGeneral:
@@ -18,7 +16,7 @@ const mensajesWhatsAppFooter: Record<string, string> = {
 
 function abrirWhatsAppFooter(claveMensaje: string): void {
   const mensaje = mensajesWhatsAppFooter[claveMensaje] ?? mensajesWhatsAppFooter.contactoGeneral;
-  const enlaceWhatsApp = `https://wa.me/${numeroWhatsAppFooter}?text=${encodeURIComponent(mensaje)}`;
+  const enlaceWhatsApp = `https://api.whatsapp.com/send?text=${encodeURIComponent(mensaje)}`;
   window.open(enlaceWhatsApp, '_blank', 'noopener,noreferrer');
 }
 

@@ -7,10 +7,8 @@
  */
 
 // ==========================================
-// CONFIGURACIÓN DE WHATSAPP DEL MÓDULO HOME
+// CONFIGURACIÓN DE WHATSAPP DEL MÓDULO HOME (SIN CONTACTO FIJO)
 // ==========================================
-
-const numeroWhatsAppHome = '59172945678';
 
 const mensajesWhatsAppHome: Record<string, string> = {
   serviciosClinicos:
@@ -21,7 +19,7 @@ const mensajesWhatsAppHome: Record<string, string> = {
 
 function abrirWhatsAppHome(claveMensaje: string): void {
   const mensaje = mensajesWhatsAppHome[claveMensaje] ?? mensajesWhatsAppHome.serviciosClinicos;
-  const enlaceWhatsApp = `https://wa.me/${numeroWhatsAppHome}?text=${encodeURIComponent(mensaje)}`;
+  const enlaceWhatsApp = `https://api.whatsapp.com/send?text=${encodeURIComponent(mensaje)}`;
   window.open(enlaceWhatsApp, '_blank', 'noopener,noreferrer');
 }
 
